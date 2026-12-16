@@ -3,31 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MidMonth Meeting: End of the World Edition</title>
+    <title>MidMonth Meeting: Whoville Edition</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Audiowide&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Chewy&family=Grandstander:wght@500;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --void: #0d0517;
-            --night: #1c0a2e;
-            --bruise: #4a1250;
-            --blood: #a3122a;
-            --lava: #ff5a1f;
-            --ember: #ffb02e;
-            --hazard: #ffd34d;
-            --slime: #39ff88;
-            --ufo-pink: #ff4fd8;
-            --beam: #b6ff6a;
-            --ash: #e9e2f5;
+            --ink: #2b0f1e;
+            --snow: #fffaf3;
+            --who-pink: #ff6fa8;
+            --who-red: #e8344e;
+            --deep-red: #a3122a;
+            --pine: #1f7a46;
+            --mint: #7fe3b0;
+            --gold: #f2c94c;
+            --sky: #8fd3ff;
+            --cocoa: #6b3a1f;
         }
 
+        html { background: #ffc4dd; }
+
         body {
-            background:
-                radial-gradient(ellipse 120% 60% at 50% 110%, #ff7a1a 0%, #c2261c 30%, transparent 60%),
-                linear-gradient(to bottom, var(--void) 0%, var(--night) 30%, var(--bruise) 55%, #8a1630 78%, #c2261c 100%);
+            background: linear-gradient(to bottom, #6cc0f5 0%, #a9dcff 30%, #ffe0f0 62%, #ffc4dd 100%);
             background-attachment: fixed;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: var(--ash);
+            font-family: 'Grandstander', 'Comic Sans MS', cursive, sans-serif;
+            color: var(--ink);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -39,200 +38,438 @@
             overflow-x: hidden;
         }
 
-        /* Stars */
-        body::before {
-            content: "";
-            position: fixed; inset: 0 0 40vh 0; pointer-events: none; z-index: 0;
-            background-image:
-                radial-gradient(1.5px 1.5px at 10% 20%, #fff 50%, transparent 51%),
-                radial-gradient(1px 1px at 25% 8%, #fff 50%, transparent 51%),
-                radial-gradient(2px 2px at 40% 30%, #ffe 50%, transparent 51%),
-                radial-gradient(1px 1px at 55% 12%, #fff 50%, transparent 51%),
-                radial-gradient(1.5px 1.5px at 68% 26%, #fff 50%, transparent 51%),
-                radial-gradient(1px 1px at 82% 6%, #fff 50%, transparent 51%),
-                radial-gradient(2px 2px at 92% 34%, #fdf 50%, transparent 51%),
-                radial-gradient(1px 1px at 5% 44%, #fff 50%, transparent 51%),
-                radial-gradient(1px 1px at 33% 50%, #fff 50%, transparent 51%),
-                radial-gradient(1.5px 1.5px at 75% 48%, #fff 50%, transparent 51%);
-            animation: twinkle 3s ease-in-out infinite alternate;
-        }
-        @keyframes twinkle { to { opacity: 0.4; } }
+        /* Candy cane cursor, obviously */
+        body, button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ctext y='32' font-size='32'%3E%F0%9F%8D%AC%3C/text%3E%3C/svg%3E") 20 20, auto; }
 
-        /* The rogue planet that is definitely too close */
-        .planet {
-            position: fixed; top: 7vh; right: 6vw; width: 170px; height: 170px; border-radius: 50%;
-            background: radial-gradient(circle at 35% 30%, #ffb38a 0%, #e0503a 40%, #6a1030 75%, #2a0618 100%);
-            box-shadow: 0 0 60px rgba(255,90,31,0.6), inset -20px -20px 40px rgba(0,0,0,0.5);
-            z-index: 0; pointer-events: none;
-            animation: approach 8s ease-in-out infinite;
+        /* --- WHOVILLE SKYLINE --- */
+        #skyline { position: fixed; left: 0; bottom: 0; width: 100%; height: 30vh; z-index: 1; pointer-events: none; }
+        .sun {
+            position: fixed; top: 6vh; right: 7vw; width: 120px; height: 120px; border-radius: 50%; z-index: 0; pointer-events: none;
+            background: radial-gradient(circle at 40% 40%, #fffbe0 0%, #ffe680 55%, #ffc94d 100%);
+            box-shadow: 0 0 60px 20px rgba(255,230,128,0.6);
+            animation: sunBob 6s ease-in-out infinite;
         }
-        .planet::after {
-            content: ""; position: absolute; left: -45%; top: 40%; width: 190%; height: 22%;
-            border: 6px solid rgba(255,211,77,0.55); border-radius: 50%; transform: rotate(-18deg);
-        }
-        @keyframes approach { 50% { transform: scale(1.12); } }
-        body.spinning .planet { animation-duration: 0.6s; }
+        .sun::after { content: "☺"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 74px; color: #d99a1a; }
+        @keyframes sunBob { 50% { transform: translateY(-10px) rotate(8deg); } }
+        body.spinning .sun { animation-duration: 0.5s; }
 
-        /* Burning city skyline */
-        #skyline { position: fixed; left: 0; bottom: 0; width: 100%; height: 24vh; z-index: 1; pointer-events: none; }
-        .fire { position: fixed; z-index: 2; pointer-events: none; animation: flicker 0.6s ease-in-out infinite alternate; }
-        @keyframes flicker {
-            from { transform: scale(1) translateY(0); opacity: 0.9; }
-            to { transform: scale(1.25, 1.4) translateY(-4px); opacity: 1; }
+        /* --- STRING OF LIGHTS --- */
+        .lights {
+            position: fixed; top: 0; left: 0; right: 0; height: 46px; z-index: 30; pointer-events: none;
+            display: flex; justify-content: space-around; align-items: flex-start;
         }
+        .lights::before {
+            content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 30px;
+            border-bottom: 3px solid #1d4a2a; border-radius: 0 0 50% 50% / 0 0 100% 100%;
+        }
+        .bulb {
+            width: 12px; height: 20px; margin-top: 12px; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            position: relative; animation: glow 1.2s steps(1) infinite;
+        }
+        .bulb::before { content: ""; position: absolute; top: -5px; left: 3px; width: 6px; height: 6px; background: #444; border-radius: 1px; }
+        .bulb:nth-child(4n+1) { background: var(--who-red); color: var(--who-red); }
+        .bulb:nth-child(4n+2) { background: var(--gold); color: var(--gold); animation-delay: 0.3s; }
+        .bulb:nth-child(4n+3) { background: #39c86a; color: #39c86a; animation-delay: 0.6s; }
+        .bulb:nth-child(4n)   { background: #4fa8ff; color: #4fa8ff; animation-delay: 0.9s; }
+        @keyframes glow { 0% { box-shadow: 0 0 14px 4px currentColor; } 50% { box-shadow: none; filter: brightness(0.55); } }
+        body.spinning .bulb { animation-duration: 0.25s; }
 
-        /* --- DRAMA STATES --- */
-        /* (no filter on body: it would trap the fixed-position winner screen inside the page) */
-        body.spinning .game-stage, body.spinning h1 { filter: saturate(1.5) contrast(1.15); }
-        body.spinning .stage-shake { animation: rumble 0.1s infinite; }
-        #winner-modal.kaboom { animation: modalPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), bigShake 0.08s linear 8; }
-        @keyframes rumble {
-            0% { transform: translate(0, 0); }
-            25% { transform: translate(-3px, 1px); }
-            50% { transform: translate(3px, -2px); }
-            75% { transform: translate(-1px, -3px); }
-            100% { transform: translate(2px, 3px); }
+        /* --- SNOW --- */
+        .flake {
+            position: fixed; top: -30px; z-index: 6; pointer-events: none; color: #fff;
+            text-shadow: 0 0 4px rgba(120,170,220,0.9);
+            animation: snowfall linear infinite;
         }
-        @keyframes bigShake {
-            0% { transform: translate(-12px, 6px) rotate(-1deg); }
-            50% { transform: translate(12px, -8px) rotate(1deg); }
-            100% { transform: translate(-6px, 10px); }
+        @keyframes snowfall {
+            0% { transform: translate(0, 0) rotate(0); }
+            50% { transform: translate(var(--drift), 55vh) rotate(180deg); }
+            100% { transform: translate(0, 110vh) rotate(360deg); }
         }
+        body.spinning .flake { animation-duration: 1.4s !important; }
 
-        body.red-alert::after {
-            content: "";
-            position: fixed; inset: 0; pointer-events: none; z-index: 5;
-            animation: sirenLight 0.35s infinite alternate;
-        }
-        @keyframes sirenLight {
-            from { box-shadow: inset 0 0 0 0 rgba(255,20,40,0); background: transparent; }
-            to { box-shadow: inset 0 0 160px 30px rgba(255,20,40,0.85); background: rgba(255,0,30,0.08); }
-        }
-
-        /* --- EMERGENCY BROADCAST TICKER --- */
+        /* --- WHOVILLE GAZETTE TICKER --- */
         .marquee {
             position: relative; z-index: 20;
-            width: calc(100% + 40px); margin: -20px -20px 10px;
-            background: var(--blood);
-            color: #fff;
-            font-family: 'Bebas Neue', Impact, sans-serif;
-            letter-spacing: 4px;
-            font-size: 1.25rem;
+            width: calc(100% + 40px); margin: 26px -20px 10px;
+            background: var(--snow);
+            color: var(--ink);
+            font-family: 'Chewy', cursive;
+            letter-spacing: 1px;
+            font-size: 1.2rem;
             padding: 6px 0;
             border-top: 8px solid transparent;
             border-bottom: 8px solid transparent;
-            border-image: repeating-linear-gradient(45deg, var(--hazard) 0 14px, #111 14px 28px) 8;
+            border-image: repeating-linear-gradient(45deg, var(--who-red) 0 14px, #fff 14px 28px) 8;
             overflow: hidden; white-space: nowrap;
             display: flex; align-items: center;
         }
         .marquee-badge {
-            flex-shrink: 0; background: var(--hazard); color: #111; padding: 0 12px; margin-right: 10px;
-            position: relative; z-index: 1; animation: blink 0.8s steps(1) infinite;
+            flex-shrink: 0; background: var(--pine); color: #fff; padding: 0 12px; margin-right: 10px;
+            position: relative; z-index: 1; border-radius: 0 12px 12px 0; animation: badgePop 1.2s ease-in-out infinite;
         }
-        @keyframes blink { 50% { background: #fff; } }
+        @keyframes badgePop { 50% { background: var(--who-red); } }
         .marquee-window { overflow: hidden; flex: 1; }
-        .marquee-track { display: inline-block; animation: ticker 45s linear infinite; }
+        .marquee-track { display: inline-block; animation: ticker 50s linear infinite; }
         @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-        /* UFO cursor, obviously */
-        body, button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ctext y='32' font-size='32'%3E%F0%9F%9B%B8%3C/text%3E%3C/svg%3E") 20 20, auto; }
-
-        /* Meteor streaks */
-        .streak {
-            position: fixed; top: -20vh; z-index: 3; pointer-events: none;
-            animation: streakFall linear forwards;
+        /* --- TITLES --- */
+        h1 {
+            font-family: 'Mountains of Christmas', 'Chewy', cursive;
+            color: var(--who-red);
+            font-weight: 700;
+            font-size: clamp(2.4rem, 7vw, 5rem);
+            margin: 4px 0 0;
+            text-align: center;
+            letter-spacing: 2px;
+            line-height: 1.05;
+            -webkit-text-stroke: 2px var(--ink);
+            text-shadow: 4px 4px 0 #fff, 7px 7px 0 var(--pine);
+            z-index: 20; position: relative;
         }
-        .streak i {
-            display: block; width: 160px; height: 4px; border-radius: 4px;
-            background: linear-gradient(to right, #fff 0%, var(--ember) 10%, var(--lava) 40%, transparent 100%);
-            box-shadow: 0 0 12px var(--lava);
-            transform: rotate(-61.4deg); transform-origin: left center;
+        h1.edition {
+            font-family: 'Chewy', cursive; color: var(--pine);
+            font-size: clamp(1.4rem, 4vw, 2.6rem); margin: 2px 0 6px;
+            text-shadow: 3px 3px 0 #fff, 5px 5px 0 var(--who-pink);
+            -webkit-text-stroke: 1px var(--ink);
         }
-        .streak i::before {
-            content: ""; position: absolute; left: -6px; top: -5px; width: 14px; height: 14px; border-radius: 50%;
-            background: radial-gradient(circle, #fff 0%, var(--ember) 60%, transparent 70%);
+        h1.edition span { display: inline-block; animation: wiggle 1.4s ease-in-out infinite; }
+        @keyframes wiggle {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            25% { transform: translateY(-8px) rotate(-8deg); }
+            75% { transform: translateY(3px) rotate(6deg); }
         }
-        @keyframes streakFall { to { transform: translate(-70vh, 128vh); } }
-
-        /* Falling debris */
-        .raindrop {
-            position: fixed; top: -80px; z-index: 7; pointer-events: none;
-            animation: debrisFall linear forwards;
-        }
-        @keyframes debrisFall { to { transform: translateY(115vh) rotate(720deg); } }
-
-        /* Ambient abduction of last month's herd */
-        .abduction {
-            position: fixed; bottom: 6vh; left: -200px; width: 140px; height: 60vh; z-index: 12; pointer-events: none;
-            animation: abductPath 11s ease-in-out forwards;
-        }
-        .abduction .ship { position: absolute; top: 0; left: 0; width: 140px; animation: hover 0.8s ease-in-out infinite alternate; }
-        .abduction .ray {
-            position: absolute; top: 50px; left: 30px; width: 80px; bottom: 0;
-            background: linear-gradient(to bottom, rgba(182,255,106,0.75), rgba(182,255,106,0.15));
-            clip-path: polygon(35% 0, 65% 0, 100% 100%, 0 100%);
-            opacity: 0; animation: rayOn 11s linear forwards;
-        }
-        .abduction .victim {
-            position: absolute; bottom: 0; left: 35px; width: 70px;
-            animation: liftOff 11s ease-in forwards;
-        }
-        .abduction .victim img { width: 70px; display: block; animation: flail 0.3s ease-in-out infinite alternate; }
-        @keyframes hover { to { transform: translateY(-8px) rotate(3deg); } }
-        @keyframes flail { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
-        @keyframes abductPath {
-            0% { left: -200px; } 28% { left: var(--stop); } 72% { left: var(--stop); } 100% { left: 115vw; }
-        }
-        @keyframes rayOn { 0%, 30% { opacity: 0; } 34%, 66% { opacity: 1; } 70%, 100% { opacity: 0; } }
-        @keyframes liftOff {
-            0%, 36% { transform: translateY(0) scale(1); opacity: 0; }
-            37% { opacity: 1; }
-            66% { transform: translateY(calc(-60vh + 110px)) scale(0.4) rotate(360deg); opacity: 1; }
-            67%, 100% { transform: translateY(calc(-60vh + 110px)) scale(0.2); opacity: 0; }
+        body.spinning h1.edition span { animation-duration: 0.35s; }
+        h1 .bob { display: inline-block; animation: bob 1.6s ease-in-out infinite; -webkit-text-stroke: 0; }
+        h1 .bob.flip { animation-delay: 0.8s; }
+        @keyframes bob {
+            0%, 100% { transform: rotate(0deg) translateY(0); }
+            40% { transform: rotate(-14deg) translateY(-8px); }
+            60% { transform: rotate(10deg) translateY(4px); }
         }
 
-        /* Invasion fleet */
-        #fleet { position: fixed; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 8; overflow: hidden; }
-        .flyer {
-            position: absolute; left: -160px; line-height: 1;
-            animation: flyAcross linear forwards;
-            filter: drop-shadow(0 0 10px rgba(182,255,106,0.6));
+        /* Roast Beast countdown */
+        .roast-clock {
+            position: relative; z-index: 20;
+            font-family: 'Chewy', cursive; font-size: 1.05rem; letter-spacing: 1px;
+            background: var(--cocoa); color: #ffe9c7; border: 3px solid var(--ink); border-radius: 30px;
+            padding: 4px 18px; box-shadow: 3px 3px 0 var(--ink);
         }
-        @keyframes flyAcross { to { left: 115vw; } }
-        .flyer span { display: inline-block; animation: wobble 0.5s ease-in-out infinite alternate; }
-        .flyer img { display: block; width: auto; }
-        @keyframes wobble { from { transform: translateY(-10px) rotate(-8deg); } to { transform: translateY(10px) rotate(8deg); } }
+        .roast-clock b { font-size: 1.3rem; display: inline-block; min-width: 2.4ch; text-align: right; color: var(--gold); }
+        body.spinning .roast-clock { animation: wiggle 0.3s ease-in-out infinite; }
 
-        /* Threat-o-Meter */
+        .subtitle {
+            font-family: 'Chewy', cursive;
+            color: var(--ink);
+            background: var(--snow);
+            border: 3px solid var(--ink);
+            border-radius: 20px;
+            padding: 6px 20px;
+            margin: 14px 0 22px;
+            font-size: 1.3rem;
+            min-height: 30px;
+            text-align: center;
+            box-shadow: 4px 4px 0 var(--who-pink);
+            z-index: 20; position: relative;
+        }
+
+        /* --- GAME STAGE --- */
+        .game-stage {
+            display: flex; align-items: center; justify-content: center; gap: 20px;
+            margin-bottom: 30px; position: relative; z-index: 10; width: 100%; max-width: 1000px;
+        }
+        body.spinning .stage-shake { animation: jiggle 0.12s infinite; }
+        @keyframes jiggle {
+            0% { transform: translate(0, 0) rotate(0); }
+            33% { transform: translate(-3px, 2px) rotate(-0.5deg); }
+            66% { transform: translate(3px, -2px) rotate(0.5deg); }
+        }
+
+        .citizen { line-height: 1; filter: drop-shadow(4px 6px 0 rgba(43,15,30,0.25)); animation: float 2.4s ease-in-out infinite; }
+        .citizen-left { animation-delay: 1.2s; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-14px) rotate(-5deg); }
+        }
+        body.spinning .citizen { animation-duration: 0.3s; }
+        .citizen img { width: 190px; height: 180px; object-fit: contain; display: block; }
+        .citizen img.pop-in { animation: popIn 0.6s cubic-bezier(0.2, 1.8, 0.4, 1); }
+        @keyframes popIn {
+            0% { transform: scale(0) rotate(-180deg); }
+            100% { transform: scale(1) rotate(0); }
+        }
+
+        /* --- THE WHO-WHEEL --- */
+        .wheel-container {
+            position: relative;
+            transition: transform 1s cubic-bezier(0.1, 0.9, 0.2, 1);
+            filter: drop-shadow(6px 8px 0 rgba(43,15,30,0.3));
+            flex-shrink: 0;
+        }
+        body.spinning .wheel-container { transform: scale(1.1) rotate(-1deg); }
+
+        .window {
+            height: 240px; width: 400px; max-width: 80vw;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.9) 0 3px, transparent 4px),
+                radial-gradient(circle at 70% 15%, rgba(255,255,255,0.9) 0 2px, transparent 3px),
+                radial-gradient(circle at 85% 70%, rgba(255,255,255,0.9) 0 3px, transparent 4px),
+                radial-gradient(circle at 35% 85%, rgba(255,255,255,0.9) 0 2px, transparent 3px),
+                radial-gradient(circle at 50% 50%, #fff7ee 0%, #ffe3ef 70%, #ffc9df 100%);
+            background-size: 120px 120px, 90px 90px, 140px 140px, 100px 100px, 100% 100%;
+            border: 14px solid transparent;
+            border-image: repeating-linear-gradient(45deg, var(--who-red) 0 16px, #fff 16px 32px) 14;
+            overflow: hidden; position: relative;
+            display: flex; justify-content: center;
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+            transition: box-shadow 0.3s;
+        }
+        body.spinning .window { box-shadow: 0 0 50px rgba(255,111,168,0.8); }
+        body.jolly-alert .window { box-shadow: 0 0 90px rgba(242,201,76,1); }
+
+        /* Ornament pointers */
+        .pointer-left, .pointer-right {
+            position: absolute; top: 50%; z-index: 20; font-size: 46px; line-height: 1;
+            transform: translateY(-50%); transition: transform 0.5s;
+            filter: drop-shadow(2px 3px 0 var(--ink));
+        }
+        .pointer-left { left: -58px; }
+        .pointer-right { right: -58px; transform: translateY(-50%) scaleX(-1); }
+        body.spinning .pointer-left { transform: translateY(-50%) translateX(10px) rotate(-10deg); }
+        body.spinning .pointer-right { transform: translateY(-50%) translateX(-10px) scaleX(-1) rotate(-10deg); }
+
+        .strip { width: 100%; transform: translateY(0px); will-change: transform; position: relative; z-index: 1; }
+        .strip div {
+            height: 120px; display: flex; align-items: center; justify-content: center;
+            font-family: 'Chewy', cursive;
+            font-size: 3.4rem; text-align: center; width: 100%;
+            box-sizing: border-box; letter-spacing: 2px;
+            -webkit-text-stroke: 2px var(--ink);
+            text-shadow: 4px 4px 0 var(--ink);
+        }
+
+        /* Cheer-O-Meter */
         .meter {
-            width: 420px; max-width: 80vw; height: 24px; margin: -10px 0 24px;
-            background: #111; border: 3px solid var(--hazard); border-radius: 4px;
+            width: 420px; max-width: 80vw; height: 26px; margin: -10px 0 24px;
+            background: #fff; border: 3px solid var(--ink); border-radius: 20px;
             overflow: hidden; position: relative; z-index: 20;
-            box-shadow: 0 0 18px rgba(255,211,77,0.4);
+            box-shadow: 3px 3px 0 var(--ink);
         }
         .meter-fill {
             height: 100%; width: 0%;
-            background: repeating-linear-gradient(45deg, var(--blood) 0 12px, var(--lava) 12px 24px);
+            background: repeating-linear-gradient(45deg, var(--who-red) 0 12px, #fff 12px 24px);
             transition: width 0.08s linear;
         }
         .meter-label {
             position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-            font-family: 'Bebas Neue', Impact, sans-serif; letter-spacing: 3px; color: #fff; font-size: 1rem;
-            text-shadow: 0 1px 3px #000;
+            font-family: 'Chewy', cursive; letter-spacing: 1px; color: var(--ink); font-size: 1rem;
+            text-shadow: 0 0 4px #fff, 0 0 4px #fff, 0 0 4px #fff;
         }
 
-        /* Doomsday clock */
-        .doom-clock {
-            position: relative; z-index: 20;
-            font-family: 'Audiowide', sans-serif; font-size: 0.95rem; letter-spacing: 1px;
-            background: #000; color: #ff3344; border: 2px solid #ff3344; border-radius: 6px;
-            padding: 4px 14px; margin: 4px 0 0; text-shadow: 0 0 8px #ff3344;
-            box-shadow: 0 0 14px rgba(255,51,68,0.5);
+        /* --- CONTROLS --- */
+        .controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px; margin-bottom: 34px; position: relative; z-index: 20; }
+        button {
+            padding: 15px 40px; font-size: 1.3rem; border: 3px solid var(--ink); border-radius: 14px;
+            cursor: pointer; transition: transform 0.1s;
+            font-family: 'Chewy', cursive; letter-spacing: 1px;
         }
-        .doom-clock b { font-size: 1.2rem; display: inline-block; min-width: 2.4ch; text-align: right; }
-        body.spinning .doom-clock { animation: blink 0.3s steps(1) infinite; }
+        button:active { transform: translateY(3px); }
+        .gift-wrap { position: relative; }
+        .gift-wrap small {
+            position: absolute; left: 0; right: 0; bottom: -24px; text-align: center;
+            font-size: 0.8rem; color: var(--ink); font-weight: 800;
+        }
+        #spin-btn {
+            position: relative;
+            background:
+                linear-gradient(90deg, transparent 46%, var(--gold) 46% 54%, transparent 54%),
+                linear-gradient(0deg, transparent 42%, var(--gold) 42% 58%, transparent 58%),
+                repeating-linear-gradient(135deg, var(--who-red) 0 14px, #ff5d74 14px 28px);
+            color: #fff; font-size: 2rem; padding: 20px 46px;
+            -webkit-text-stroke: 1.5px var(--ink);
+            text-shadow: 3px 3px 0 var(--ink);
+            box-shadow: 0 8px 0 var(--ink);
+            animation: giftShake 1.6s ease-in-out infinite;
+        }
+        #spin-btn::before {
+            content: "🎀"; position: absolute; top: -30px; left: 50%; margin-left: -22px; font-size: 44px;
+            -webkit-text-stroke: 0; text-shadow: none;
+        }
+        @keyframes giftShake {
+            0%, 70%, 100% { transform: rotate(0) scale(1); }
+            75% { transform: rotate(-4deg) scale(1.05); }
+            80% { transform: rotate(4deg) scale(1.05); }
+            85% { transform: rotate(-3deg) scale(1.05); }
+            90% { transform: rotate(2deg); }
+        }
+        #spin-btn:active { transform: translateY(6px); box-shadow: 0 2px 0 var(--ink); }
+        #spin-btn:disabled { animation: none; }
+        #reset-btn {
+            background: var(--pine); color: #fff;
+            box-shadow: 0 6px 0 var(--ink);
+            font-size: 1.1rem;
+        }
+        button:disabled { opacity: 0.55; cursor: not-allowed; }
 
-        /* Incoming meteor at the camera */
+        /* --- THE MAYOR'S NICE LIST --- */
+        .history-section {
+            width: 100%; max-width: 420px;
+            background: #fff4d9;
+            background-image: repeating-linear-gradient(0deg, transparent 0 30px, rgba(163,18,42,0.15) 30px 32px);
+            padding: 22px 22px 18px;
+            border-radius: 6px;
+            border: 3px solid var(--ink);
+            box-shadow: 6px 6px 0 var(--pine);
+            position: relative; z-index: 20; box-sizing: border-box;
+            transform: rotate(-1deg);
+        }
+        .history-section::before, .history-section::after {
+            content: ""; position: absolute; left: -10px; right: -10px; height: 18px; border: 3px solid var(--ink);
+            background: #f0dcab; border-radius: 10px;
+        }
+        .history-section::before { top: -12px; }
+        .history-section::after { bottom: -12px; }
+        .history-title {
+            font-family: 'Mountains of Christmas', cursive; font-weight: 700; color: var(--deep-red);
+            font-size: 1.7rem; text-align: center; margin-bottom: 12px;
+        }
+        .history-list { display: flex; flex-direction: column; gap: 8px; }
+        .history-item {
+            display: flex; justify-content: space-between; align-items: center; padding: 6px 12px;
+            background: rgba(255,255,255,0.6); border: 2px dashed var(--deep-red); border-radius: 10px;
+            font-size: 1.4rem; font-family: 'Chewy', cursive; letter-spacing: 1px;
+            -webkit-text-stroke: 1px var(--ink);
+        }
+        .history-item img { height: 34px; width: 34px; object-fit: contain; vertical-align: middle; margin-right: 8px; }
+        .history-empty { color: #8a5a3a; font-style: italic; text-align: center; font-size: 0.95rem; }
+
+        .fact {
+            margin-top: 26px; max-width: 520px; text-align: center; position: relative; z-index: 20;
+            color: var(--ink); font-size: 1rem; font-weight: 500;
+            background: rgba(255,255,255,0.85); padding: 8px 16px; border-radius: 14px; border: 2px solid var(--ink);
+        }
+
+        /* --- MAYOR'S PROCLAMATION --- */
+        .proclamation {
+            width: 100%; max-width: 1000px; margin: 34px 0 0; position: relative; z-index: 20;
+            display: flex; gap: 28px; align-items: center; justify-content: center; flex-wrap: wrap;
+        }
+        .portrait {
+            position: relative; width: 260px; padding: 16px;
+            background: linear-gradient(135deg, #ffe17a, #c9961a 45%, #ffe9a0 60%, #b07c10);
+            border: 4px solid var(--ink); border-radius: 50% 50% 18px 18px / 30% 30% 18px 18px;
+            box-shadow: 8px 8px 0 var(--who-red);
+            transform: rotate(-3deg); cursor: pointer;
+            animation: portraitSway 4s ease-in-out infinite;
+        }
+        @keyframes portraitSway { 50% { transform: rotate(2deg); } }
+        .portrait img {
+            width: 100%; display: block; border: 4px solid var(--ink);
+            border-radius: 50% 50% 10px 10px / 28% 28% 10px 10px;
+        }
+        .portrait.boing { animation: boing 0.6s cubic-bezier(0.2, 2, 0.4, 1); }
+        @keyframes boing { 0% { transform: scale(0.85) rotate(-6deg); } 100% { transform: scale(1) rotate(-3deg); } }
+        .plaque {
+            position: absolute; left: 50%; bottom: -18px; transform: translateX(-50%);
+            background: var(--pine); color: #fff; border: 3px solid var(--ink); border-radius: 8px;
+            font-family: 'Chewy', cursive; font-size: 1.05rem; padding: 3px 12px; white-space: nowrap;
+        }
+        .speech {
+            position: absolute; right: -40px; top: -18px; z-index: 3; max-width: 200px;
+            background: #fff; border: 3px solid var(--ink); border-radius: 18px; padding: 8px 12px;
+            font-family: 'Chewy', cursive; font-size: 1.05rem; line-height: 1.2;
+            box-shadow: 4px 4px 0 var(--ink); opacity: 0; transform: scale(0.4); transition: all 0.25s cubic-bezier(0.2, 1.8, 0.4, 1);
+            pointer-events: none;
+        }
+        .speech.show { opacity: 1; transform: scale(1) rotate(4deg); }
+        .scroll {
+            flex: 1; min-width: 280px; max-width: 560px;
+            background: #fff4d9; border: 3px solid var(--ink); border-radius: 8px; padding: 18px 26px;
+            box-shadow: 6px 6px 0 var(--pine); transform: rotate(1deg);
+        }
+        .scroll h2 {
+            font-family: 'Mountains of Christmas', cursive; font-weight: 700; color: var(--deep-red);
+            text-align: center; margin: 0 0 4px; font-size: clamp(1.6rem, 3.6vw, 2.3rem); line-height: 1.05;
+        }
+        .scroll .whereas { text-align: center; font-style: italic; font-size: 0.95rem; margin-bottom: 8px; }
+        .scroll ol { margin: 0; padding-left: 22px; font-size: 1.02rem; line-height: 1.45; }
+        .scroll ol li::marker { font-family: 'Chewy', cursive; color: var(--who-red); }
+        .scroll .sig { text-align: right; font-family: 'Mountains of Christmas', cursive; font-weight: 700; font-size: 1.5rem; margin-top: 6px; color: var(--pine); }
+
+        /* --- MEET THE CITIZENS --- */
+        .roll-call {
+            width: 100%; max-width: 1000px; margin: 40px 0 32vh; position: relative; z-index: 20;
+            background: rgba(255,250,243,0.92); border: 4px solid var(--ink); border-radius: 22px;
+            padding: 16px 12px 20px; box-sizing: border-box; text-align: center;
+            box-shadow: 8px 8px 0 var(--who-pink);
+        }
+        .roll-call h2 {
+            font-family: 'Mountains of Christmas', cursive; color: var(--who-red); margin: 0 0 2px; font-weight: 700;
+            font-size: clamp(1.7rem, 4vw, 2.6rem); -webkit-text-stroke: 1px var(--ink); text-shadow: 3px 3px 0 var(--mint);
+        }
+        .roll-call .sub { font-size: 0.95rem; font-style: italic; margin-bottom: 14px; }
+        .herd-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+        .herd-card {
+            width: 128px; background: #fff; border: 3px solid var(--ink); border-radius: 16px;
+            padding: 8px 6px; box-shadow: 4px 4px 0 var(--pine); transition: transform 0.2s;
+        }
+        .herd-card:nth-child(odd) { transform: rotate(-3deg); }
+        .herd-card:nth-child(even) { transform: rotate(3deg); }
+        .herd-card:nth-child(3n) { box-shadow: 4px 4px 0 var(--who-red); }
+        .herd-card:hover { transform: scale(1.15) rotate(0); animation: bob 0.6s ease-in-out infinite; }
+        .herd-card img { width: 100%; height: 88px; object-fit: contain; display: block; }
+        .herd-card .nm { font-family: 'Chewy', cursive; color: var(--who-red); font-size: 1rem; margin-top: 4px; line-height: 1.1; }
+        .herd-card .tag { color: #5a3a4a; font-size: 0.72rem; font-style: italic; line-height: 1.2; }
+
+        /* --- AMBIENT: SLEIGH FLYOVER + SNEAKY GRUMP --- */
+        .sleigh-run {
+            position: fixed; top: 14vh; left: -220px; z-index: 4; pointer-events: none;
+            animation: sleighPath 9s linear forwards;
+        }
+        .sleigh-run img { width: 170px; display: block; animation: hoverBob 0.6s ease-in-out infinite alternate; }
+        @keyframes sleighPath {
+            0% { left: -220px; transform: translateY(0); }
+            50% { transform: translateY(-6vh); }
+            100% { left: 110vw; transform: translateY(4vh); }
+        }
+        @keyframes hoverBob { to { transform: translateY(-8px) rotate(-4deg); } }
+        .grump-sneak {
+            position: fixed; bottom: 2vh; left: 110vw; z-index: 12; pointer-events: none;
+            animation: sneakPath 12s linear forwards;
+        }
+        .grump-sneak img { width: 110px; display: block; animation: tiptoe 0.4s ease-in-out infinite alternate; }
+        .grump-sneak .loot { position: absolute; right: -24px; top: 10px; font-size: 40px; animation: tiptoe 0.4s ease-in-out infinite alternate-reverse; }
+        @keyframes sneakPath { to { left: -260px; } }
+        @keyframes tiptoe { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-14px) rotate(6deg); } }
+
+        /* Parade of citizens during the spin */
+        #parade { position: fixed; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 8; overflow: hidden; }
+        .flyer {
+            position: absolute; left: -160px; line-height: 1;
+            animation: flyAcross linear forwards;
+            filter: drop-shadow(3px 4px 0 rgba(43,15,30,0.3));
+        }
+        @keyframes flyAcross { to { left: 115vw; } }
+        .flyer span { display: inline-block; animation: wobble 0.5s ease-in-out infinite alternate; }
+        .flyer img { display: block; width: auto; }
+        @keyframes wobble { from { transform: translateY(-10px) rotate(-10deg); } to { transform: translateY(10px) rotate(10deg); } }
+
+        .raindrop {
+            position: fixed; top: -80px; z-index: 7; pointer-events: none;
+            animation: giftFall linear forwards;
+        }
+        @keyframes giftFall { to { transform: translateY(115vh) rotate(720deg); } }
+
+        body.jolly-alert::after {
+            content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 5;
+            animation: jollyLight 0.35s infinite alternate;
+        }
+        @keyframes jollyLight {
+            from { box-shadow: inset 0 0 0 0 rgba(242,201,76,0); }
+            to { box-shadow: inset 0 0 160px 30px rgba(255,111,168,0.8); background: rgba(255,230,128,0.1); }
+        }
+
+        /* Giant present flies at the camera, then WHO-RAY! */
         #incoming {
             position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
             z-index: 998; pointer-events: none;
@@ -242,307 +479,106 @@
         @keyframes incomingCam {
             0% { transform: translate(40vw, -40vh) scale(0.1) rotate(0); opacity: 0; }
             15% { opacity: 1; }
-            100% { transform: translate(0, 0) scale(14) rotate(40deg); opacity: 1; }
+            100% { transform: translate(0, 0) scale(14) rotate(-30deg); opacity: 1; }
         }
         #flash {
             position: fixed; inset: 0; z-index: 997; pointer-events: none; display: none;
             align-items: center; justify-content: center;
-            background: radial-gradient(circle, #fff 0%, #fff3b0 30%, #ff9a3c 60%, rgba(255,60,20,0) 100%);
+            background: radial-gradient(circle, #fff 0%, #fff6c9 30%, #ffb3d4 60%, rgba(255,111,168,0) 100%);
         }
         #flash.go { display: flex; animation: flashFade 1.1s ease-out forwards; }
         #flash span {
-            font-family: 'Black Ops One', Impact, sans-serif; font-size: clamp(4rem, 18vw, 12rem); color: var(--hazard);
-            -webkit-text-stroke: 4px #111; text-shadow: 8px 8px 0 var(--blood);
-            animation: kaboomPop 0.9s cubic-bezier(0.2, 1.6, 0.4, 1) forwards;
+            font-family: 'Chewy', cursive; font-size: clamp(4rem, 17vw, 11rem); color: var(--who-red);
+            -webkit-text-stroke: 4px var(--ink); text-shadow: 8px 8px 0 var(--gold);
+            animation: whoPop 0.9s cubic-bezier(0.2, 1.6, 0.4, 1) forwards;
         }
         @keyframes flashFade { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
-        @keyframes kaboomPop { from { transform: scale(0.2) rotate(-20deg); } to { transform: scale(1) rotate(-6deg); } }
-
-        h1 {
-            font-family: 'Black Ops One', Impact, sans-serif;
-            color: var(--hazard);
-            font-weight: 400;
-            font-size: clamp(2rem, 6.5vw, 4.4rem);
-            margin: 6px 0 4px;
-            text-align: center;
-            letter-spacing: 2px;
-            line-height: 1.1;
-            -webkit-text-stroke: 2px #111;
-            text-shadow: 4px 4px 0 var(--blood), 8px 8px 0 #111, 0 0 40px rgba(255,90,31,0.8);
-            z-index: 20; position: relative;
-        }
-        h1.edition {
-            font-family: 'Audiowide', sans-serif; color: var(--slime);
-            font-size: clamp(1.2rem, 3.6vw, 2.2rem); margin-top: 0;
-            text-shadow: 0 0 12px var(--slime), 3px 3px 0 #111;
-            -webkit-text-stroke: 1px #111;
-            animation: glitch 4s steps(1) infinite;
-        }
-        @keyframes glitch {
-            0%, 92%, 100% { transform: none; }
-            93% { transform: translate(-4px, 1px) skewX(-8deg); color: var(--ufo-pink); }
-            95% { transform: translate(4px, -1px) skewX(6deg); }
-            97% { transform: translate(-2px, 0); color: #4fd1ff; }
-        }
-        h1 .bob { display: inline-block; animation: bob 1.6s ease-in-out infinite; }
-        h1 .bob.flip { animation-delay: 0.8s; }
-        @keyframes bob {
-            0%, 100% { transform: rotate(0deg) translateY(0); }
-            40% { transform: rotate(-14deg) translateY(-8px); }
-            60% { transform: rotate(10deg) translateY(4px); }
-        }
-
-        .subtitle {
-            font-family: 'Audiowide', sans-serif;
-            color: var(--slime);
-            background: rgba(0, 0, 0, 0.75);
-            border: 2px solid var(--slime);
-            border-radius: 6px;
-            padding: 6px 18px;
-            margin: 12px 0 24px;
-            font-size: 1.05rem;
-            min-height: 30px;
-            text-align: center;
-            text-shadow: 0 0 8px var(--slime);
-            box-shadow: 0 0 16px rgba(57,255,136,0.35);
-            z-index: 20; position: relative;
-        }
-
-        /* --- GAME STAGE --- */
-        .game-stage {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 20px;
-            margin-bottom: 30px;
-            position: relative;
-            z-index: 10;
-            width: 100%;
-            max-width: 1000px;
-        }
-
-        .invader {
-            line-height: 1;
-            filter: drop-shadow(0 0 16px rgba(182,255,106,0.55));
-            animation: float 2.4s ease-in-out infinite;
-        }
-        .invader-left { animation-delay: 1.2s; }
-        @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-14px) rotate(-5deg); }
-        }
-        body.spinning .invader { animation-duration: 0.3s; }
-        .invader img { width: 190px; height: 170px; object-fit: contain; display: block; }
-        .invader img.beam-in { animation: beamIn 0.6s ease-out; }
-        @keyframes beamIn {
-            0% { transform: scaleY(3) scaleX(0.1); opacity: 0; filter: brightness(4) hue-rotate(90deg); }
-            60% { transform: scaleY(0.8) scaleX(1.2); opacity: 1; filter: brightness(2); }
-            100% { transform: scale(1); filter: none; }
-        }
-
-        /* --- THE WHEEL (a.k.a. THE TARGETING COMPUTER) --- */
-        .wheel-container {
-            position: relative;
-            transition: transform 1s cubic-bezier(0.1, 0.9, 0.2, 1);
-            filter: drop-shadow(0 0 24px rgba(255,90,31,0.6));
-            flex-shrink: 0;
-        }
-        body.spinning .wheel-container { transform: scale(1.1); }
-
-        .window {
-            height: 240px;
-            width: 400px;
-            max-width: 80vw;
-            background:
-                repeating-linear-gradient(0deg, rgba(57,255,136,0.08) 0 2px, transparent 2px 5px),
-                radial-gradient(circle at 50% 50%, #0d3a22 0%, #04140c 70%, #000 100%);
-            border: 12px solid transparent;
-            border-image: repeating-linear-gradient(45deg, var(--hazard) 0 16px, #111 16px 32px) 12;
-            overflow: hidden;
-            position: relative;
-            display: flex;
-            justify-content: center;
-            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
-            mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
-            transition: box-shadow 0.3s;
-        }
-        /* radar sweep */
-        .window::after {
-            content: ""; position: absolute; left: 50%; top: 50%; width: 600px; height: 600px; margin: -300px 0 0 -300px;
-            background: conic-gradient(from 0deg, rgba(57,255,136,0.35) 0deg, transparent 50deg, transparent 360deg);
-            animation: sweep 3s linear infinite; pointer-events: none;
-        }
-        body.spinning .window::after { animation-duration: 0.5s; background: conic-gradient(from 0deg, rgba(255,40,60,0.45) 0deg, transparent 60deg, transparent 360deg); }
-        @keyframes sweep { to { transform: rotate(360deg); } }
-        body.spinning .window { box-shadow: 0 0 60px rgba(57,255,136,0.6); }
-        body.red-alert .window { box-shadow: 0 0 90px rgba(255, 20, 40, 0.9); }
-
-        .pointer-left, .pointer-right {
-            position: absolute; top: 50%; transform: translateY(-50%);
-            width: 0; height: 0;
-            border-top: 18px solid transparent; border-bottom: 18px solid transparent;
-            z-index: 20; transition: transform 0.5s;
-            filter: drop-shadow(0 0 8px #ff3344);
-        }
-        .pointer-left { left: -40px; border-left: 30px solid #ff3344; }
-        .pointer-right { right: -40px; border-right: 30px solid #ff3344; }
-        body.spinning .pointer-left { transform: translateY(-50%) translateX(12px); }
-        body.spinning .pointer-right { transform: translateY(-50%) translateX(-12px); }
-
-        .strip { width: 100%; transform: translateY(0px); will-change: transform; position: relative; z-index: 1; }
-        .strip div {
-            height: 120px; display: flex; align-items: center; justify-content: center; gap: 12px;
-            font-family: 'Black Ops One', Impact, sans-serif;
-            font-size: 2.8rem; text-align: center; width: 100%;
-            box-sizing: border-box; letter-spacing: 2px;
-            -webkit-text-stroke: 1.5px #000;
-            text-shadow: 0 0 14px currentColor, 3px 3px 0 #000;
-        }
-
-        /* --- CONTROLS --- */
-        .controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px; margin-bottom: 30px; position: relative; z-index: 20; }
-        button {
-            padding: 15px 40px; font-size: 1.3rem; border: none; border-radius: 8px;
-            cursor: pointer; transition: transform 0.1s;
-            font-family: 'Bebas Neue', Impact, sans-serif; letter-spacing: 3px; text-transform: uppercase;
-        }
-        button:active { transform: translateY(3px); }
-        /* The big red button everyone was told not to press */
-        .big-red {
-            padding: 14px; border-radius: 22px; position: relative;
-            background: repeating-linear-gradient(45deg, var(--hazard) 0 12px, #111 12px 24px);
-            box-shadow: 0 8px 0 #000, 0 0 30px rgba(255,20,40,0.6);
-        }
-        #spin-btn {
-            background: radial-gradient(circle at 40% 30%, #ff6b6b, #d4001a 60%, #7a0010);
-            color: #fff; border-radius: 14px;
-            box-shadow: 0 8px 0 #5a000c, inset 0 -6px 0 rgba(0,0,0,0.25);
-            font-size: 1.9rem; padding: 18px 44px;
-            text-shadow: 0 2px 0 #5a000c;
-            animation: pulseRed 1.1s ease-in-out infinite;
-        }
-        @keyframes pulseRed { 50% { transform: scale(1.06) rotate(-1deg); box-shadow: 0 8px 0 #5a000c, 0 0 40px #ff2040; } }
-        #spin-btn:active { transform: translateY(6px); box-shadow: 0 2px 0 #5a000c; }
-        #spin-btn:disabled { animation: none; }
-        .big-red small {
-            position: absolute; left: 0; right: 0; bottom: -26px; text-align: center;
-            font-family: 'Audiowide', sans-serif; font-size: 0.7rem; letter-spacing: 1px; color: var(--hazard);
-        }
-        #reset-btn {
-            background: #222; color: var(--slime); border: 2px solid var(--slime);
-            box-shadow: 0 6px 0 #000, 0 0 14px rgba(57,255,136,0.35);
-            font-family: 'Audiowide', sans-serif; font-size: 1rem; letter-spacing: 1px;
-        }
-        button:disabled { opacity: 0.5; cursor: not-allowed; }
-
-        /* --- HISTORY (Survivor Log) --- */
-        .history-section {
-            width: 100%; max-width: 420px;
-            background: repeating-linear-gradient(0deg, rgba(57,255,136,0.05) 0 2px, transparent 2px 4px), #050a07;
-            color: var(--slime);
-            padding: 20px;
-            border-radius: 8px;
-            border: 3px solid var(--slime);
-            box-shadow: 0 0 24px rgba(57,255,136,0.35), 6px 6px 0 #000;
-            position: relative; z-index: 20;
-            box-sizing: border-box;
-            font-family: 'Audiowide', sans-serif;
-        }
-        .history-title {
-            color: var(--slime); font-size: 1.05rem; text-transform: uppercase; text-align: center;
-            margin-bottom: 15px; border-bottom: 2px dashed var(--slime); padding-bottom: 10px;
-            text-shadow: 0 0 8px var(--slime);
-        }
-        .history-list { display: flex; flex-direction: column; gap: 10px; }
-        .history-item {
-            display: flex; justify-content: space-between; align-items: center; padding: 8px 14px;
-            background: rgba(57,255,136,0.08); border: 1px solid rgba(57,255,136,0.4); border-radius: 6px;
-            font-size: 1.15rem; font-family: 'Black Ops One', Impact, sans-serif; letter-spacing: 1px;
-        }
-        .history-item img { height: 32px; width: 32px; object-fit: contain; vertical-align: middle; margin-right: 8px; }
-        .history-empty { color: #8fd9a8; font-style: italic; text-align: center; font-size: 0.9rem; }
-        .history-empty::after { content: "_"; animation: blink 1s steps(1) infinite; }
-
-        .fact {
-            margin-top: 18px; max-width: 480px; text-align: center; position: relative; z-index: 20;
-            color: #fff; font-size: 0.95rem; font-style: italic;
-            background: rgba(0,0,0,0.55); padding: 8px 14px; border-radius: 6px;
-        }
+        @keyframes whoPop { from { transform: scale(0.2) rotate(-20deg); } to { transform: scale(1) rotate(-6deg); } }
 
         /* --- WINNER MODAL --- */
         #winner-modal {
             display: none; position: fixed; inset: 0;
-            background: radial-gradient(circle at 50% 30%, rgba(40,90,40,0.92) 0%, rgba(13,5,23,0.98) 70%);
+            background: radial-gradient(circle at 50% 35%, rgba(255,214,236,0.97) 0%, rgba(255,111,168,0.97) 55%, rgba(163,18,42,0.98) 100%);
             z-index: 999;
             flex-direction: column; justify-content: center; align-items: center;
-            animation: modalPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             padding: 16px; box-sizing: border-box; overflow: hidden;
         }
+        #winner-modal.kaboom { animation: modalPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), bigShake 0.08s linear 8; }
         @keyframes modalPop { from { transform: scale(0.4) rotate(-8deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+        @keyframes bigShake {
+            0% { transform: translate(-12px, 6px) rotate(-1deg); }
+            50% { transform: translate(12px, -8px) rotate(1deg); }
+            100% { transform: translate(-6px, 10px); }
+        }
         #winner-modal > * { position: relative; z-index: 2; }
         #winner-modal .rays {
             position: absolute; z-index: 0; left: 50%; top: 50%; width: 220vmax; height: 220vmax;
             margin: -110vmax 0 0 -110vmax; pointer-events: none;
-            background: repeating-conic-gradient(rgba(182,255,106,0.12) 0 10deg, transparent 10deg 20deg);
+            background: repeating-conic-gradient(rgba(255,255,255,0.22) 0 10deg, transparent 10deg 20deg);
             animation: raySpin 14s linear infinite;
         }
         @keyframes raySpin { to { transform: rotate(360deg); } }
-        #winner-modal .mothership {
-            position: absolute; z-index: 1; top: -70px; left: 50%; width: 300px; margin-left: -150px;
-            animation: hover 0.9s ease-in-out infinite alternate;
+        #winner-modal .modal-mayor {
+            position: absolute; z-index: 1; left: 2vw; bottom: -2vh; height: min(70vh, 560px); width: auto;
+            border-radius: 30px 30px 0 0; border: 5px solid var(--ink); border-bottom: none;
+            box-shadow: 8px 0 0 var(--gold);
+            animation: mayorRise 0.9s cubic-bezier(0.2, 1.5, 0.4, 1) 0.3s both;
         }
-        #winner-modal .tractor {
-            position: absolute; z-index: 1; top: 50px; left: 50%; width: min(90vw, 640px); bottom: 0;
-            transform: translateX(-50%);
-            background: linear-gradient(to bottom, rgba(182,255,106,0.55), rgba(182,255,106,0.08));
-            clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
-            animation: tractorPulse 0.5s ease-in-out infinite alternate;
+        @keyframes mayorRise { from { transform: translateY(110%) rotate(-10deg); } to { transform: translateY(0) rotate(-3deg); } }
+        #winner-modal .mayor-says {
+            position: absolute; z-index: 3; left: calc(2vw + min(26vh, 200px)); bottom: min(64vh, 500px);
+            background: #fff; border: 4px solid var(--ink); border-radius: 22px; padding: 8px 16px;
+            font-family: 'Chewy', cursive; font-size: clamp(1.1rem, 2.6vw, 1.7rem); color: var(--who-red);
+            box-shadow: 5px 5px 0 var(--ink);
+            animation: modalPop 0.5s cubic-bezier(0.2, 1.8, 0.4, 1) 1s both;
         }
-        @keyframes tractorPulse { to { opacity: 0.6; } }
         .modal-kicker {
-            font-family: 'Audiowide', sans-serif; color: var(--beam);
-            font-size: clamp(1.1rem, 3.5vw, 1.8rem); letter-spacing: 4px; text-align: center;
-            text-shadow: 0 0 12px var(--beam), 2px 2px 0 #000; margin-top: clamp(50px, 11vh, 110px);
+            font-family: 'Chewy', cursive; color: #fff;
+            font-size: clamp(1.2rem, 3.6vw, 2rem); letter-spacing: 2px; text-align: center;
+            -webkit-text-stroke: 1.5px var(--ink); text-shadow: 3px 3px 0 var(--ink);
         }
         .modal-art { animation: abductFloat 1.4s ease-in-out infinite; }
-        .modal-art img { height: min(150px, 18vh); width: auto; display: block; filter: drop-shadow(0 0 20px rgba(182,255,106,0.9)); }
+        .modal-art img { height: min(160px, 20vh); width: auto; display: block; filter: drop-shadow(6px 6px 0 rgba(43,15,30,0.35)); }
         @keyframes abductFloat { 50% { transform: translateY(-18px) rotate(8deg); } }
         #winner-name {
-            font-family: 'Black Ops One', Impact, sans-serif;
-            font-size: clamp(3rem, 14vw, 7rem); text-transform: uppercase;
-            -webkit-text-stroke: 3px #000;
-            margin: 10px 0; text-align: center; line-height: 1;
-            animation: beamDown 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+            font-family: 'Chewy', cursive;
+            font-size: clamp(3.4rem, 15vw, 8rem); text-transform: uppercase;
+            -webkit-text-stroke: 4px var(--ink);
+            margin: 6px 0; text-align: center; line-height: 1;
+            animation: dropIn 0.9s cubic-bezier(0.2, 1.4, 0.4, 1) both;
         }
-        @keyframes beamDown { from { transform: translateY(-50vh) scale(0.2); opacity: 0; } to { transform: none; opacity: 1; } }
-        .modal-tag { font-family: 'Audiowide', sans-serif; color: #fff; font-size: 1.2rem; text-align: center; text-shadow: 2px 2px 0 #000; max-width: 640px; }
+        @keyframes dropIn { from { transform: translateY(-50vh) scale(0.2) rotate(30deg); opacity: 0; } to { transform: none; opacity: 1; } }
+        .modal-tag {
+            font-family: 'Grandstander', cursive; font-weight: 800; color: var(--ink); font-size: 1.2rem; text-align: center;
+            background: rgba(255,255,255,0.85); border: 3px solid var(--ink); border-radius: 16px; padding: 6px 16px; max-width: 600px;
+        }
         #close-modal-btn {
-            background: rgba(0,0,0,0.6); border: 3px solid var(--beam); color: var(--beam);
-            padding: 10px 30px; margin-top: 30px; font-size: 1.3rem;
+            background: var(--pine); color: #fff;
+            padding: 10px 30px; margin-top: 26px; font-size: 1.3rem; box-shadow: 0 6px 0 var(--ink);
         }
 
-        /* --- LEXI: THE LEGENDARY BISONTAUR, RETURNED FROM SPACE --- */
+        /* --- LEXI: THE LEGENDARY BISONTAUR VISITS WHOVILLE --- */
         #lexi-reveal { display: none; flex-direction: column; align-items: center; }
         #winner-modal.lexi #lexi-reveal { display: flex; }
         #winner-modal.lexi .modal-art { display: none; }
-        #winner-modal.lexi { background: radial-gradient(circle at 50% 30%, rgba(140,90,20,0.95) 0%, rgba(13,5,23,0.98) 70%); }
+        #winner-modal.lexi { background: radial-gradient(circle at 50% 35%, rgba(255,246,201,0.98) 0%, rgba(242,201,76,0.97) 45%, rgba(31,122,70,0.98) 100%); }
         #winner-modal.lexi .rays {
-            background: repeating-conic-gradient(rgba(255,211,77,0.4) 0 8deg, transparent 8deg 16deg);
+            background: repeating-conic-gradient(rgba(255,255,255,0.45) 0 8deg, transparent 8deg 16deg);
             animation-duration: 5s;
         }
-        #winner-modal.lexi .tractor { background: linear-gradient(to bottom, rgba(255,211,77,0.7), rgba(255,211,77,0.1)); }
         .legendary {
-            font-family: 'Bebas Neue', Impact, sans-serif; letter-spacing: 8px; font-size: clamp(1.4rem, 5vw, 2.6rem);
-            background: linear-gradient(90deg, #ffd34d, #fff6c9, #39ff88, #ff4fd8, #ffd34d);
+            font-family: 'Chewy', cursive; letter-spacing: 6px; font-size: clamp(1.6rem, 5.5vw, 3rem);
+            background: linear-gradient(90deg, #e8344e, #ff6fa8, #1f7a46, #4fa8ff, #e8344e);
             background-size: 300% 100%;
             -webkit-background-clip: text; background-clip: text; color: transparent;
+            -webkit-text-stroke: 1px var(--ink);
             animation: shimmer 1.5s linear infinite;
             text-align: center;
         }
         @keyframes shimmer { to { background-position: 300% 0; } }
         .centaur-img {
             height: min(34vh, 360px); width: auto;
-            filter: drop-shadow(0 0 30px rgba(182,255,106,0.9)) drop-shadow(0 0 80px rgba(255,211,77,0.6));
+            filter: drop-shadow(0 0 30px rgba(255,255,255,0.9)) drop-shadow(0 0 70px rgba(255,111,168,0.7));
             animation: centaurDescend 2s cubic-bezier(0.25, 0.8, 0.3, 1.1) both, centaurBob 1.4s ease-in-out 2s infinite;
         }
         @keyframes centaurDescend {
@@ -551,193 +587,206 @@
             100% { transform: translateY(0) scale(1) rotate(0); }
         }
         @keyframes centaurBob { 50% { transform: translateY(-14px) rotate(-1.5deg); } }
-        #winner-modal.lexi #winner-name { font-size: clamp(2.5rem, 10vw, 5rem); margin: 4px 0; }
-        #winner-modal.lexi .modal-kicker { margin-top: clamp(40px, 8vh, 90px); }
+        #winner-modal.lexi #winner-name { font-size: clamp(2.6rem, 10vw, 5.4rem); margin: 4px 0; }
         #winner-modal.lexi .modal-tag { font-size: 1.05rem; }
         #winner-modal.lexi #close-modal-btn { margin-top: 18px; }
 
-        /* --- MEET THE INVADERS --- */
-        .roll-call {
-            width: 100%; max-width: 1000px; margin: 30px 0 26vh; position: relative; z-index: 20;
-            background: rgba(13,5,23,0.85); border: 4px solid var(--slime); border-radius: 14px;
-            padding: 16px 12px 20px; box-sizing: border-box; text-align: center;
-            box-shadow: 0 0 30px rgba(57,255,136,0.3);
-        }
-        .roll-call h2 {
-            font-family: 'Black Ops One', Impact, sans-serif; color: var(--slime); margin: 0 0 4px; font-weight: 400;
-            font-size: clamp(1.3rem, 3.5vw, 2rem); text-shadow: 0 0 12px var(--slime), 3px 3px 0 #000; letter-spacing: 2px;
-        }
-        .roll-call .sub { color: var(--ash); font-size: 0.9rem; font-style: italic; margin-bottom: 14px; }
-        .herd-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-        .herd-card {
-            width: 124px; background: #f2ecff; border: 3px solid #111; border-radius: 10px;
-            padding: 8px 6px; box-shadow: 4px 4px 0 var(--ufo-pink); transition: transform 0.2s;
-        }
-        .herd-card:nth-child(odd) { transform: rotate(-3deg); }
-        .herd-card:nth-child(even) { transform: rotate(3deg); }
-        .herd-card:hover { transform: scale(1.15) rotate(0); animation: bob 0.6s ease-in-out infinite; }
-        .herd-card img { width: 100%; height: 84px; object-fit: contain; display: block; }
-        .herd-card .nm { font-family: 'Black Ops One', Impact, sans-serif; color: #111; font-size: 0.85rem; margin-top: 4px; }
-        .herd-card .tag { color: #5a2a6a; font-size: 0.7rem; font-style: italic; }
-
         #confetti { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1000; }
 
-        @media (max-width: 800px) { .invader img { width: 110px; height: 100px; } .planet { width: 100px; height: 100px; } }
+        @media (max-width: 900px) {
+            #winner-modal .modal-mayor { height: 34vh; opacity: 0.9; }
+            #winner-modal .mayor-says { left: 4vw; bottom: 35vh; }
+        }
+        @media (max-width: 800px) { .citizen img { width: 110px; height: 110px; } .sun { width: 80px; height: 80px; } .sun::after { font-size: 48px; } }
         @media (max-width: 600px) {
-            .invader { display: none; }
-            h1 { -webkit-text-stroke: 1px #111; text-shadow: 3px 3px 0 var(--blood); }
-            .pointer-left { left: -34px; } .pointer-right { right: -34px; }
-            .window { max-width: calc(100vw - 100px); }
-            .strip div { font-size: 2.2rem; }
-            #spin-btn { font-size: 1.5rem; padding: 14px 28px; }
-            #winner-modal .mothership { width: 200px; margin-left: -100px; }
+            .citizen { display: none; }
+            h1 { -webkit-text-stroke: 1px var(--ink); text-shadow: 3px 3px 0 #fff; }
+            .pointer-left { left: -46px; font-size: 36px; } .pointer-right { right: -46px; font-size: 36px; }
+            .window { max-width: calc(100vw - 110px); }
+            .strip div { font-size: 2.4rem; }
+            #spin-btn { font-size: 1.5rem; padding: 16px 28px; }
+            .speech { right: 0; }
         }
     </style>
 </head>
 <body>
-    <div class="planet"></div>
+    <div class="sun"></div>
+    <div class="lights" id="lights"></div>
     <svg id="skyline" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"></svg>
     <canvas id="confetti"></canvas>
-    <div id="fleet"></div>
+    <div id="parade"></div>
 
-    <div id="incoming"><img src="img/meteor.svg" alt=""></div>
-    <div id="flash"><span>KABOOM!</span></div>
+    <div id="incoming"><img src="img/present.svg" alt=""></div>
+    <div id="flash"><span>WHO-RAY!</span></div>
 
     <div id="winner-modal">
         <div class="rays"></div>
-        <div class="tractor"></div>
-        <img class="mothership" src="img/alien-saucer.svg" alt="">
-        <div class="modal-kicker" id="modal-kicker">👽 YOU HAVE BEEN CHOSEN 👽</div>
+        <img class="modal-mayor" src="img/mayor.jpg" alt="The Mayor of Whoville">
+        <div class="mayor-says" id="mayor-says">IT'S YOU!</div>
+        <div class="modal-kicker" id="modal-kicker">📯 BY ORDER OF THE MAYOR 📯</div>
         <div class="modal-art"></div>
         <div id="lexi-reveal">
             <div class="legendary">⚡ LEGENDARY CREATURE ⚡</div>
             <img src="centaur.png" class="centaur-img" alt="Lexi the legendary bisontaur">
         </div>
         <div id="winner-name">NAME</div>
-        <div class="modal-tag" id="winner-tag">The aliens would like a word.</div>
-        <button id="close-modal-btn" onclick="closeModal()">Return to the Wasteland</button>
+        <div class="modal-tag" id="winner-tag">The Mayor has spoken.</div>
+        <button id="close-modal-btn" onclick="closeModal()">🏘️ Back to Whoville</button>
     </div>
 
-    <div class="marquee" aria-hidden="true"><span class="marquee-badge">⚠ EMERGENCY BROADCAST ⚠</span><span class="marquee-window"><span class="marquee-track" id="ticker"></span></span></div>
-    <h1><span class="bob">☄️</span> MidMonth Meeting <span class="bob flip">👽</span></h1>
-    <h1 class="edition">~ End of the World Edition ~</h1>
-    <div class="doom-clock">🕛 DOOMSDAY CLOCK: <b id="doom-secs">89</b> SECONDS TO MIDNIGHT</div>
-    <div class="subtitle" id="status-text">Who presents before the world ends?</div>
+    <div class="marquee" aria-hidden="true"><span class="marquee-badge">📰 THE WHOVILLE GAZETTE</span><span class="marquee-window"><span class="marquee-track" id="ticker"></span></span></div>
+    <h1><span class="bob">🎄</span> MidMonth Meeting <span class="bob flip">🎁</span></h1>
+    <h1 class="edition" id="edition">~ Whoville Edition ~</h1>
+    <div class="roast-clock">🍖 ROAST BEAST READY IN <b id="roast-mins">89</b> MINUTES</div>
+    <div class="subtitle" id="status-text">Which Who will present first?</div>
 
     <div class="game-stage stage-shake">
-        <div class="invader invader-left" aria-hidden="true"><img id="stage-left" src="img/alien-classic.svg" alt=""></div>
+        <div class="citizen citizen-left" aria-hidden="true"><img id="stage-left" src="img/who-tilly.svg" alt=""></div>
 
         <div class="wheel-container">
-            <div class="pointer-left"></div>
-            <div class="pointer-right"></div>
+            <div class="pointer-left">🍬</div>
+            <div class="pointer-right">🍬</div>
             <div class="window">
                 <div class="strip" id="strip"></div>
             </div>
         </div>
 
-        <div class="invader invader-right" aria-hidden="true"><img id="stage-right" src="img/meteor.svg" alt=""></div>
+        <div class="citizen citizen-right" aria-hidden="true"><img id="stage-right" src="img/grump.svg" alt=""></div>
     </div>
 
-    <div class="meter"><div class="meter-fill" id="meter-fill"></div><div class="meter-label" id="meter-label">Threat Level: Mildly Concerned</div></div>
+    <div class="meter"><div class="meter-fill" id="meter-fill"></div><div class="meter-label" id="meter-label">Cheer-O-Meter: Two Sizes Too Small</div></div>
 
     <div class="controls">
-        <div class="big-red">
-            <button id="spin-btn" onclick="spin()">🚨 DO NOT PRESS 🚨</button>
-            <small>(seriously)</small>
+        <div class="gift-wrap">
+            <button id="spin-btn" onclick="spin()">SPIN THE WHO-WHEEL</button>
+            <small>(no peeking)</small>
         </div>
-        <button id="reset-btn" onclick="resetAll()">♻️ Reboot Civilization</button>
+        <button id="reset-btn" onclick="resetAll()">🔔 Re-Who the Meeting</button>
     </div>
 
     <div class="history-section">
-        <div class="history-title">🛸 Order of Abduction 🛸</div>
+        <div class="history-title">📜 The Mayor's Nice List 📜</div>
         <div class="history-list" id="history">
-            <div class="history-empty">Scanning for survivors</div>
+            <div class="history-empty">Nobody's been picked yet. Everyone is still nice. For now.</div>
         </div>
     </div>
 
     <div class="fact" id="fact"></div>
 
+    <div class="proclamation">
+        <div class="portrait" id="portrait" onclick="mayorSpeaks()" title="Click the Mayor">
+            <div class="speech" id="speech">Hear ye, hear ye!</div>
+            <img src="img/mayor.jpg" alt="His Honor, the Mayor of Whoville">
+            <div class="plaque">His Honor, Mayor John-Who</div>
+        </div>
+        <div class="scroll">
+            <h2>📯 An Official Proclamation 📯</h2>
+            <div class="whereas">Whereas it is mid-month, and whereas the bow tie has been freshly fluffed, the Mayor decrees:</div>
+            <ol>
+                <li>All updates shall be delivered with maximum Who-liday cheer.</li>
+                <li>Slides with fewer than three snowflakes are hereby illegal.</li>
+                <li>Whoever the Who-Wheel picks must present. No regifting your turn.</li>
+                <li>This meeting shall end before the Roast Beast gets cold.</li>
+                <li>The Mayor's bow tie is not to be touched. It has its own security detail.</li>
+                <li>Curly shoes are encouraged. Curly hair is mandatory.</li>
+            </ol>
+            <div class="sig">~ Mayor John-Who ~</div>
+        </div>
+    </div>
+
     <div class="roll-call">
-        <h2>👽 Meet the Invaders 👽</h2>
-        <div class="sub">Our official end-of-the-world support staff. They come in peace (to watch your presentation).</div>
+        <h2>🏘️ Meet the Citizens of Whoville 🏘️</h2>
+        <div class="sub">Your official mid-month audience. They have all brought snacks. Most of them are the snacks.</div>
         <div class="herd-grid" id="herd-grid"></div>
     </div>
 
     <script>
         // --- CONFIGURATION ---
+        const MAYOR = "Mayor John-Who";
         const fullTeam = [
-            { name: "Sam",  color: "#39ff88" },   // Slime Green
-            { name: "Abby", color: "#4fd1ff" },   // Tractor-Beam Blue
-            { name: "Anna", color: "#ff4fd8" },   // UFO Pink
-            { name: "Liz",  color: "#ffd34d" },   // Hazard Yellow
-            { name: "Lexi", color: "#ff7a1a" }    // Lava Orange
+            { name: "Sam",  color: "#1f9e57" },   // Wreath Green
+            { name: "Abby", color: "#4fa8ff" },   // Frosty Blue
+            { name: "Anna", color: "#ff6fa8" },   // Who-House Pink
+            { name: "Liz",  color: "#f2c94c" },   // Bow Tie Gold
+            { name: "Lexi", color: "#e8344e" }    // Mayor's Cape Red
         ];
 
         const spinLines = [
-            "Unidentified objects detected...",
-            "Asteroid on a collision course!",
-            "THEY'RE HERE. THEY'RE ALL HERE.",
-            "Panic-buying toilet paper...",
-            "Somebody is getting beamed up to present..."
+            "The Who-Wheel is warming up...",
+            "Jingling intensifies!",
+            "The Mayor is fluffing his bow tie...",
+            "Somebody hide the fruitcake!",
+            "A Who is about to be chosen..."
         ];
 
         const winnerTags = [
-            "The aliens would like a word. Specifically, your update.",
-            "Earth's last hope is your slide deck.",
-            "The asteroid has agreed to wait until you finish.",
-            "Congratulations! You've been probed... for status updates.",
-            "Take us to your leader. Oh wait, it's you.",
-            "The world ends after this meeting. No pressure.",
-            "Resistance is futile. Present anyway.",
-            "Even the cockroaches showed up for this one."
+            "The Mayor has spoken. Please present your update with Who-liday cheer.",
+            "Congratulations! Your prize is presenting. And a fruitcake. Mostly presenting.",
+            "The whole town of Whoville is watching. No pressure.",
+            "The Roast Beast will wait. Barely.",
+            "Your update has been added to the official town records. In glitter.",
+            "Even the Green Grump stopped grumping to hear this one.",
+            "The Mayor would like to remind you that the bow tie is watching.",
+            "Every Who down in Whoville wants to hear your numbers."
+        ];
+
+        const mayorBubbles = ["IT'S YOU!", "YOU, MY FRIEND!", "THIS WHO RIGHT HERE!", "SO DECREED!", "OFFICIALLY PICKED!"];
+
+        const mayorQuotes = [
+            "Hear ye, hear ye!", "Have you seen my bow tie? Oh. It's on me.", "I officially approve of this meeting.",
+            "Who's next? Literally. Spin it.", "These medals? Mostly for attending meetings.",
+            "Curly shoes are a lifestyle.", "Nobody touches the cape.", "I've been told I look exactly like someone. No idea who.",
+            "That spreadsheet has my full mayoral support.", "Roast Beast for everyone! After the updates."
         ];
 
         const tickerItems = [
-            "☄️ Asteroid ETA: shortly after this meeting", "👽 Aliens have requested a seat at the table",
-            "🌋 Volcano reports 100% chance of lava", "🧻 Toilet paper reserves critically low",
-            "🛸 Cows: please stay indoors", "🔥 Today's forecast: on fire",
-            "🪳 Cockroaches remain cautiously optimistic", "📉 Q4 projections: what's left of Earth",
-            "🦬 Last month's herd: abducted, sources confirm", "🧟 Zombies spotted in the parking lot (just Mondays)",
-            "📡 Mysterious signal decoded: it says 'circle back'", "🌍 Earth would like everyone to stay calm"
+            "🎩 Mayor John-Who declares mid-month a town holiday (meeting still required)",
+            "🎀 Bow tie spotted being fluffed for a record 4th time today",
+            "🍖 Roast Beast futures up 300%", "🎁 Local present refuses to say what's inside",
+            "🟩 Green Grump caught 'borrowing' every stapler in town", "🎶 Who Choir rehearsal canceled after shattering three ornaments",
+            "🧁 Fruitcake re-gifted for the 14th time, still undefeated", "❄️ Forecast: 100% chance of snow, 0% chance of skipping this meeting",
+            "🦬 Bisontaur sighting reported near the town square", "🛸 Last month's aliens now employed as carolers",
+            "📈 Whoville cheer levels at an all-time high", "👞 Curly shoe shortage hits downtown"
         ];
 
-        // The invaders: hand-drawn art in img/. "flyer" ones can zoom across in the invasion fleet.
-        const INVADERS = [
-            { file: "alien-classic", name: "Greg from Zorbulon", tag: "Here for the free snacks",          flyer: true },
-            { file: "alien-saucer",  name: "The Mothership",     tag: "Compact model. Seats one.",         flyer: true },
-            { file: "alien-grey",    name: "Agent Grey",         tag: "Definitely not from the government", flyer: false },
-            { file: "alien-blob",    name: "Blorp",              tag: "One eye. Zero chill.",              flyer: true },
-            { file: "alien-pixel",   name: "Pixel Pete",         tag: "Invaded from a 1980s arcade",       flyer: true },
-            { file: "alien-shades",  name: "Cosmic Kevin",       tag: "Intergalactic party guy",           flyer: false },
-            { file: "meteor",        name: "Big Rocky",          tag: "Running late. Very late. Very fast.", flyer: true },
-            { file: "roach",         name: "Survivor Steve",     tag: "Will outlive us all",               flyer: false },
-            { file: "earth-fine",    name: "Earth",              tag: "Doing great, thanks for asking",    flyer: false },
-            { file: "prophet",       name: "Doomsday Doug",      tag: "Has been right since 1999",         flyer: false },
-            { file: "robot",         name: "Overlord 3000",      tag: "Will replace us after Q1",          flyer: false }
+        // The citizens: hand-drawn art in img/. "flyer" ones can zoom across in the parade.
+        const CITIZENS = [
+            { file: "who-tilly",   name: "Tilly Who-Wiggins",   tag: "Her hair is taller than she is",          flyer: true },
+            { file: "who-grandpa", name: "Grandpa Whozenberg",  tag: "Keeps a cough drop in his beard",         flyer: false },
+            { file: "grump",       name: "The Green Grump",     tag: "Thinks this could've been an email",      flyer: true },
+            { file: "roast-beast", name: "The Roast Beast",     tag: "Guest of honor. Also dinner.",            flyer: true },
+            { file: "fruitcake",   name: "Sir Fruitcake",       tag: "Re-gifted 14 times. Still dense.",        flyer: true },
+            { file: "snowman",     name: "Snowy McFlake",       tag: "Melts under pressure",                    flyer: false },
+            { file: "caroler",     name: "Carol from Choir",    tag: "Hits notes only dogs can hear",           flyer: false },
+            { file: "ornament",    name: "Ornament Ollie",      tag: "Hanging on by a thread",                  flyer: true },
+            { file: "gingerbread", name: "Gingerbread Gary",    tag: "Lost a leg. Kept the attitude.",          flyer: true },
+            { file: "present",     name: "Present Pete",        tag: "Do not open until the meeting ends",      flyer: true },
+            { file: "bowtie",      name: "The Mayor's Bow Tie", tag: "Has its own security detail",             flyer: true },
+            { file: "constable",   name: "Officer Jingle",      tag: "Writes tickets for low cheer",            flyer: false },
+            { file: "sleigh",      name: "The Sleigh Express",  tag: "Driven by a stowaway from last month",    flyer: true }
         ];
-        const FLYERS = INVADERS.filter(b => b.flyer);
-        const BISON = ["bison-classic", "bison-calf", "bison-buddy", "bison-cowboy", "bison-shades", "bison-pixel", "bison-charging"];
-        const artSrc = b => `img/${b.file}.svg`;
-        const ART_IMAGES = INVADERS.map(b => { const im = new Image(); im.src = artSrc(b); return im; });
+        const FLYERS = CITIZENS.filter(c => c.flyer);
+        const artSrc = c => `img/${c.file}.svg`;
+        const ART_IMAGES = CITIZENS.map(c => { const im = new Image(); im.src = artSrc(c); return im; });
 
-        const meterLevels = ["Mildly Concerned", "Panic Buying", "Asteroid Inbound", "THEY'RE HERE", "TOTAL ANNIHILATION"];
+        const meterLevels = ["Two Sizes Too Small", "Mildly Merry", "Jingling", "Full Who", "HEART GREW 3 SIZES!"];
 
-        const doomFacts = [
-            "Survival tip: in the event of an alien invasion, mute yourself first.",
-            "Survival tip: cockroaches can live for weeks without a head. You only need yours for 5 minutes.",
-            "Doomsday fact: the Doomsday Clock was created in 1947. It has never once been asked to present.",
-            "Survival tip: if an asteroid is heading for Earth, simply put it on next month's agenda.",
-            "Alien fact: no alien has ever filled out a timesheet. We checked.",
-            "Survival tip: the aliens can smell fear. And unsaved spreadsheets.",
-            "Doomsday fact: the world has been scheduled to end many times. Meetings still happened.",
-            "Missing persons update: last month's buffalo herd is now believed to be in orbit."
+        const whoFacts = [
+            "Whoville fact: every Who is legally required to own at least one pair of curly shoes.",
+            "Whoville fact: the Mayor's bow tie has more medals than the Mayor. They don't talk about it.",
+            "Whoville fact: Roast Beast is 40% beast, 60% roast, and 100% why we end on time.",
+            "Whoville fact: the town's tallest hairdo was registered as a building in 2019.",
+            "Whoville fact: nobody has ever eaten the fruitcake. Scientists believe it may be load-bearing.",
+            "Whoville fact: the Green Grump's mug is not a coffee mug. It is a 'MEH' mug.",
+            "Whoville fact: last month's bisontaur was granted honorary Who citizenship.",
+            "Whoville fact: it is illegal to mute yourself during a Who choir performance."
         ];
 
         let currentPool = [...fullTeam];
         let isSpinning = false;
         const ITEM_HEIGHT = 120;
         const CENTER_OFFSET = 60;
-        let doomSecs = 89;
+        let roastMins = 89;
 
         function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
@@ -752,96 +801,93 @@
             return buf;
         }
 
-        // Laser "pew" for every tick of the targeting computer
+        // A little bell ding at time t
+        function bell(freq, t, vol, len) {
+            [1, 2.76, 5.4].forEach((m, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = freq * m;
+                gain.gain.setValueAtTime(vol / (i + 1), t);
+                gain.gain.exponentialRampToValueAtTime(0.0001, t + len / (i + 1));
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(t); osc.stop(t + len);
+            });
+        }
+
+        // Sleigh-bell jingle for every tick of the wheel
         function playTick(intensity) {
             wake();
             const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'square';
-            osc.frequency.setValueAtTime(1400 + intensity * 600, now);
-            osc.frequency.exponentialRampToValueAtTime(180, now + 0.1);
-            gain.gain.setValueAtTime(0.05 + intensity * 0.06, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-            osc.connect(gain); gain.connect(audioCtx.destination);
-            osc.start(now); osc.stop(now + 0.12);
+            const src = audioCtx.createBufferSource();
+            src.buffer = noiseBuffer(0.08);
+            const hp = audioCtx.createBiquadFilter();
+            hp.type = 'bandpass'; hp.frequency.value = 7000 + intensity * 2000; hp.Q.value = 3;
+            const g = audioCtx.createGain();
+            g.gain.setValueAtTime(0.12 + intensity * 0.12, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+            src.connect(hp); hp.connect(g); g.connect(audioCtx.destination);
+            src.start(now);
+            bell(1800 + Math.random() * 600 + intensity * 500, now, 0.03 + intensity * 0.03, 0.15);
         }
 
-        // Air-raid siren that wails for the whole spin
-        function playSiren(duration) {
+        // Music-box "Jingle Bells" that speeds up through the spin
+        function playMusicBox(duration) {
             wake();
-            const now = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const lfo = audioCtx.createOscillator();
-            const lfoGain = audioCtx.createGain();
-            const gain = audioCtx.createGain();
-            osc.type = 'sawtooth';
-            osc.frequency.value = 650;
-            lfo.frequency.value = 0.9;
-            lfoGain.gain.value = 250;
-            lfo.connect(lfoGain); lfoGain.connect(osc.frequency);
-            const filter = audioCtx.createBiquadFilter();
-            filter.type = 'lowpass'; filter.frequency.value = 1800;
-            gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.exponentialRampToValueAtTime(0.07, now + 0.4);
-            gain.gain.setValueAtTime(0.07, now + duration - 0.3);
-            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-            osc.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
-            osc.start(now); lfo.start(now);
-            osc.stop(now + duration); lfo.stop(now + duration);
+            const E = 659.3, G = 784.0, C = 523.3, D = 587.3, F = 698.5;
+            const tune = [E, E, E, 0, E, E, E, 0, E, G, C, D, E, 0, 0, 0, F, F, F, F, F, E, E, E, E, D, D, E, D, 0, G, 0];
+            let t = audioCtx.currentTime;
+            let step = 0.2;
+            const end = t + duration;
+            let i = 0;
+            while (t < end) {
+                const f = tune[i % tune.length];
+                if (f) bell(f * 2, t, 0.06, 0.5);
+                t += step;
+                step = Math.max(0.07, step * 0.985);
+                i++;
+            }
         }
 
-        // KABOOM, then the aliens make their spooky theremin noise
-        function playBoom() {
+        // WHO-RAY! Crowd cheer, brass chord and a bell cascade
+        function playHooray() {
             wake();
             const now = audioCtx.currentTime;
 
-            // Explosion: noise through a falling lowpass
-            const noise = audioCtx.createBufferSource();
-            noise.buffer = noiseBuffer(2.2);
-            const filter = audioCtx.createBiquadFilter();
-            filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(3000, now);
-            filter.frequency.exponentialRampToValueAtTime(80, now + 2);
-            const nGain = audioCtx.createGain();
-            nGain.gain.setValueAtTime(0.7, now);
-            nGain.gain.exponentialRampToValueAtTime(0.001, now + 2.1);
-            noise.connect(filter); filter.connect(nGain); nGain.connect(audioCtx.destination);
-            noise.start(now);
+            // Crowd: swelling band-passed noise
+            const crowd = audioCtx.createBufferSource();
+            crowd.buffer = noiseBuffer(2.6);
+            const bp = audioCtx.createBiquadFilter();
+            bp.type = 'bandpass'; bp.frequency.value = 1100; bp.Q.value = 0.7;
+            const cg = audioCtx.createGain();
+            cg.gain.setValueAtTime(0.0001, now);
+            cg.gain.exponentialRampToValueAtTime(0.35, now + 0.25);
+            cg.gain.setValueAtTime(0.35, now + 1.4);
+            cg.gain.exponentialRampToValueAtTime(0.0001, now + 2.5);
+            crowd.connect(bp); bp.connect(cg); cg.connect(audioCtx.destination);
+            crowd.start(now);
 
-            // Sub thump
-            const thump = audioCtx.createOscillator();
-            const tGain = audioCtx.createGain();
-            thump.type = 'sine';
-            thump.frequency.setValueAtTime(90, now);
-            thump.frequency.exponentialRampToValueAtTime(28, now + 0.8);
-            tGain.gain.setValueAtTime(0.8, now);
-            tGain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
-            thump.connect(tGain); tGain.connect(audioCtx.destination);
-            thump.start(now); thump.stop(now + 1);
+            // Brass chord: C major, puffed twice
+            [[0, 0.18], [0.22, 1.2]].forEach(([t, len]) => {
+                [261.6, 329.6, 392.0, 523.3].forEach(freq => {
+                    const osc = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    const lp = audioCtx.createBiquadFilter();
+                    lp.type = 'lowpass'; lp.frequency.value = 2200;
+                    osc.type = 'sawtooth'; osc.frequency.value = freq;
+                    g.gain.setValueAtTime(0.0001, now + t);
+                    g.gain.exponentialRampToValueAtTime(0.06, now + t + 0.04);
+                    g.gain.exponentialRampToValueAtTime(0.0001, now + t + len);
+                    osc.connect(lp); lp.connect(g); g.connect(audioCtx.destination);
+                    osc.start(now + t); osc.stop(now + t + len + 0.05);
+                });
+            });
 
-            // Theremin: "wooo-eee-ooo"
-            const th = audioCtx.createOscillator();
-            const vib = audioCtx.createOscillator();
-            const vibGain = audioCtx.createGain();
-            const thGain = audioCtx.createGain();
-            const s = now + 0.9;
-            th.type = 'sine';
-            th.frequency.setValueAtTime(420, s);
-            th.frequency.exponentialRampToValueAtTime(980, s + 0.6);
-            th.frequency.exponentialRampToValueAtTime(520, s + 1.3);
-            th.frequency.exponentialRampToValueAtTime(760, s + 2);
-            vib.frequency.value = 6; vibGain.gain.value = 18;
-            vib.connect(vibGain); vibGain.connect(th.frequency);
-            thGain.gain.setValueAtTime(0.0001, s);
-            thGain.gain.exponentialRampToValueAtTime(0.18, s + 0.2);
-            thGain.gain.setValueAtTime(0.18, s + 1.7);
-            thGain.gain.exponentialRampToValueAtTime(0.0001, s + 2.3);
-            th.connect(thGain); thGain.connect(audioCtx.destination);
-            th.start(s); vib.start(s); th.stop(s + 2.4); vib.stop(s + 2.4);
+            // Bell cascade
+            [1568, 1319, 1175, 1047, 1319, 1568, 2093].forEach((f, i) => bell(f, now + 0.5 + i * 0.09, 0.07, 0.9));
         }
 
-        // Extra-triumphant brass for the returning bisontaur
+        // Extra-triumphant fanfare for the legendary bisontaur
         function playFanfare() {
             wake();
             const now = audioCtx.currentTime;
@@ -858,66 +904,111 @@
                 osc.connect(gain); gain.connect(audioCtx.destination);
                 osc.start(start); osc.stop(start + len);
             });
+            [2093, 2349, 2637, 3136].forEach((f, i) => bell(f, now + 1.2 + i * 0.12, 0.06, 1.2));
         }
 
-        // --- SCENERY ---
-        function buildSkyline() {
-            const svg = document.getElementById('skyline');
-            let x = 0, shapes = '', windows = '';
-            const fires = [];
-            while (x < 1000) {
-                const w = 30 + Math.random() * 50;
-                const h = 50 + Math.random() * 120;
-                const tilt = Math.random() < 0.25 ? (Math.random() * 16 - 8) : 0;  // some buildings have seen better days
-                shapes += `<rect x="${x}" y="${200 - h}" width="${w}" height="${h + 10}" transform="rotate(${tilt} ${x + w / 2} 200)"/>`;
-                for (let wy = 200 - h + 10; wy < 190; wy += 16) {
-                    for (let wx = x + 6; wx < x + w - 8; wx += 12) {
-                        if (Math.random() < 0.3) windows += `<rect x="${wx}" y="${wy}" width="5" height="7" fill="${Math.random() < 0.7 ? '#ffb02e' : '#39ff88'}" transform="rotate(${tilt} ${x + w / 2} 200)"/>`;
-                    }
-                }
-                if (Math.random() < 0.35 && !tilt) fires.push({ x: (x + w / 2) / 10, h });
-                x += w + 2;
-            }
-            svg.innerHTML = `<g fill="#14061c">${shapes}</g>${windows}`;
-            fires.forEach(f => {
-                const el = document.createElement('div');
-                el.className = 'fire';
-                el.innerText = '🔥';
-                el.style.left = `calc(${f.x}vw - 14px)`;
-                el.style.bottom = `calc(${f.h / 200 * 24}vh - 6px)`;
-                el.style.fontSize = (20 + Math.random() * 20) + 'px';
-                el.style.animationDelay = (Math.random() * 0.6) + 's';
-                document.body.appendChild(el);
+        // A tiny "ahem" toot from the Mayor's horn
+        function playToot() {
+            wake();
+            const now = audioCtx.currentTime;
+            [[392, 0, 0.12], [523.3, 0.14, 0.35]].forEach(([f, t, len]) => {
+                const osc = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                osc.type = 'triangle'; osc.frequency.value = f;
+                g.gain.setValueAtTime(0.15, now + t);
+                g.gain.exponentialRampToValueAtTime(0.001, now + t + len);
+                osc.connect(g); g.connect(audioCtx.destination);
+                osc.start(now + t); osc.stop(now + t + len);
             });
         }
 
-        function meteorStreak() {
+        // --- SCENERY ---
+        function buildLights() {
+            const n = Math.max(12, Math.floor(window.innerWidth / 46));
+            document.getElementById('lights').innerHTML = '<span class="bulb"></span>'.repeat(n);
+        }
+
+        function buildSnow() {
+            for (let i = 0; i < 40; i++) {
+                const f = document.createElement('div');
+                f.className = 'flake';
+                f.innerText = pick(['❄', '❅', '❆', '•']);
+                f.style.left = (Math.random() * 100) + 'vw';
+                f.style.fontSize = (10 + Math.random() * 18) + 'px';
+                f.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+                f.style.animationDuration = (7 + Math.random() * 8) + 's';
+                f.style.animationDelay = (-Math.random() * 15) + 's';
+                f.style.opacity = 0.6 + Math.random() * 0.4;
+                document.body.appendChild(f);
+            }
+        }
+
+        // Wobbly, curly-roofed Who houses and twinkly trees
+        function buildSkyline() {
+            const svg = document.getElementById('skyline');
+            const colors = ['#ff9cc5', '#ffd36e', '#9fe3c1', '#b9a6ff', '#ff7b8f', '#8fd3ff', '#ffb38a'];
+            let x = -10, back = '', front = '';
+            while (x < 1010) {
+                if (Math.random() < 0.25) {
+                    // a pine tree with lights
+                    const h = 50 + Math.random() * 50, w = 22 + Math.random() * 12, cx = x + w / 2;
+                    front += `<path d="M${cx},${200 - h - 20} L${x + w},${185} L${x},${185} Z" fill="#2e8b57" stroke="#2b0f1e" stroke-width="2"/>`;
+                    for (let k = 0; k < 5; k++) {
+                        const ty = 200 - h + Math.random() * (h - 25), spread = (ty - (200 - h - 20)) / (h + 5) * w / 2;
+                        front += `<circle cx="${cx + (Math.random() * 2 - 1) * spread * 0.8}" cy="${ty}" r="2.4" fill="${pick(['#e8344e', '#f2c94c', '#4fa8ff', '#fff'])}"/>`;
+                    }
+                    front += `<path d="M${cx},${200 - h - 26} l2,5 l5,0 l-4,3 l2,5 l-5,-3 l-5,3 l2,-5 l-4,-3 l5,0 Z" fill="#f2c94c"/>`;
+                    x += w + 6;
+                    continue;
+                }
+                const w = 36 + Math.random() * 46;
+                const h = 60 + Math.random() * 90;
+                const lean = Math.random() * 16 - 8;
+                const top = 200 - h;
+                const col = pick(colors);
+                const tl = x + lean, tr = x + w + lean;
+                back += `<path d="M${x},200 Q${x - 6},${top + h / 2} ${tl},${top} L${tr},${top} Q${x + w + 6},${top + h / 2} ${x + w},200 Z" fill="${col}" stroke="#2b0f1e" stroke-width="2.5"/>`;
+                // snowy cap
+                back += `<path d="M${tl - 6},${top + 4} Q${(tl + tr) / 2},${top - 16} ${tr + 6},${top + 4} Q${tr},${top + 12} ${tr - 6},${top + 6} Q${(tl + tr) / 2},${top + 14} ${tl + 4},${top + 8} Q${tl - 4},${top + 10} ${tl - 6},${top + 4} Z" fill="#fff" stroke="#2b0f1e" stroke-width="2"/>`;
+                // curly spire
+                const sx = (tl + tr) / 2, sh = 20 + Math.random() * 26, dir = Math.random() < 0.5 ? 1 : -1;
+                back += `<path d="M${sx},${top - 6} Q${sx - dir * 6},${top - sh} ${sx + dir * 8},${top - sh - 6} Q${sx + dir * 16},${top - sh - 2} ${sx + dir * 12},${top - sh + 6} Q${sx + dir * 6},${top - sh + 6} ${sx + dir * 8},${top - sh}" fill="none" stroke="#2b0f1e" stroke-width="6" stroke-linecap="round"/>`;
+                back += `<path d="M${sx},${top - 6} Q${sx - dir * 6},${top - sh} ${sx + dir * 8},${top - sh - 6} Q${sx + dir * 16},${top - sh - 2} ${sx + dir * 12},${top - sh + 6} Q${sx + dir * 6},${top - sh + 6} ${sx + dir * 8},${top - sh}" fill="none" stroke="${pick(colors)}" stroke-width="3" stroke-linecap="round"/>`;
+                // round glowing windows
+                for (let wy = top + 22; wy < 180; wy += 26) {
+                    for (let wx = x + 10; wx < x + w - 10; wx += 18) {
+                        if (Math.random() < 0.55) back += `<rect x="${wx + lean * (200 - wy) / h}" y="${wy}" width="9" height="13" rx="4.5" fill="#ffe680" stroke="#2b0f1e" stroke-width="1.5"/>`;
+                    }
+                }
+                x += w + 4;
+            }
+            // snowbanks
+            front += `<path d="M0,200 L0,186 Q60,172 120,186 Q190,170 260,184 Q340,170 420,186 Q500,172 580,185 Q660,170 740,186 Q820,172 900,184 Q960,174 1000,184 L1000,200 Z" fill="#fff" stroke="#c9dcef" stroke-width="2"/>`;
+            svg.innerHTML = back + front;
+        }
+
+        // Every so often the sleigh flies over with last month's alien at the reins
+        function sleighFlyover() {
             const s = document.createElement('div');
-            s.className = 'streak';
-            s.style.left = (30 + Math.random() * 90) + 'vw';
-            const duration = 0.9 + Math.random() * 1.2;
-            s.style.animationDuration = duration + 's';
-            s.innerHTML = '<i></i>';
+            s.className = 'sleigh-run';
+            s.style.top = (8 + Math.random() * 20) + 'vh';
+            s.innerHTML = '<img src="img/sleigh.svg" alt="">';
             document.body.appendChild(s);
-            setTimeout(() => s.remove(), duration * 1000 + 200);
-        }
-        function meteorShower(count, spread) {
-            for (let i = 0; i < count; i++) setTimeout(meteorStreak, Math.random() * spread);
+            setTimeout(() => s.remove(), 9500);
         }
 
-        // Every so often a UFO beams up one of last month's buffalo
-        function abductBison() {
-            const a = document.createElement('div');
-            a.className = 'abduction';
-            a.style.setProperty('--stop', (8 + Math.random() * 70) + 'vw');
-            a.innerHTML = `<div class="ray"></div><div class="victim"><img src="img/${pick(BISON)}.svg" alt=""></div><img class="ship" src="img/alien-saucer.svg" alt="">`;
-            document.body.appendChild(a);
-            setTimeout(() => a.remove(), 11500);
+        // ...and the Green Grump tiptoes along the bottom with somebody's present
+        function grumpSneak() {
+            const g = document.createElement('div');
+            g.className = 'grump-sneak';
+            g.innerHTML = `<img src="img/grump.svg" alt=""><span class="loot">${pick(['🎁', '🍖', '📎', '🎄', '☕'])}</span>`;
+            document.body.appendChild(g);
+            setTimeout(() => g.remove(), 12500);
         }
 
-        // --- INVASION FLEET ---
-        function launchFleet(count) {
-            const field = document.getElementById('fleet');
+        // --- SPIN PARADE ---
+        function launchParade(count) {
+            const field = document.getElementById('parade');
             for (let i = 0; i < count; i++) {
                 const f = document.createElement('div');
                 f.className = 'flyer';
@@ -925,10 +1016,10 @@
                 f.style.animationDuration = duration + 's';
                 f.style.animationDelay = (Math.random() * 2.5) + 's';
                 f.style.top = (5 + Math.random() * 70) + 'vh';
-                const size = 40 + Math.random() * 50;
+                const size = 46 + Math.random() * 54;
                 f.style.fontSize = size + 'px';
                 f.innerHTML = Math.random() < 0.25
-                    ? `<span>${pick(['🛸', '🛸', '👽', '☄️'])}</span>`
+                    ? `<span>${pick(['🎁', '🎄', '🔔', '⛄', '🍪'])}</span>`
                     : `<span><img src="${artSrc(pick(FLYERS))}" style="height:${size}px" alt=""></span>`;
                 f.querySelector('span').style.animationDelay = (Math.random() * 0.5) + 's';
                 field.appendChild(f);
@@ -936,7 +1027,7 @@
             }
         }
 
-        function debrisRain(count) {
+        function giftRain(count) {
             for (let i = 0; i < count; i++) {
                 const d = document.createElement('div');
                 d.className = 'raindrop';
@@ -947,55 +1038,73 @@
                 d.style.height = size + 'px';
                 d.style.animationDuration = duration + 's';
                 d.style.animationDelay = (Math.random() * 3) + 's';
-                const roll = Math.random();
-                if (roll < 0.55) d.innerHTML = `<img src="${artSrc(pick(INVADERS))}" alt="" style="height:100%;width:auto;display:block">`;
-                else d.innerText = pick(['☄️', '🔥', '💥', '👽', '🪨', '🧻', '🐄']);
+                if (Math.random() < 0.55) d.innerHTML = `<img src="${artSrc(pick(CITIZENS))}" alt="" style="height:100%;width:auto;display:block">`;
+                else d.innerText = pick(['🎁', '❄️', '🍬', '🔔', '🎄', '🍪', '⭐', '🧦']);
                 document.body.appendChild(d);
                 setTimeout(() => d.remove(), (duration + 3.5) * 1000);
             }
         }
 
         function buildTicker() {
-            const half = tickerItems.join("   ⚠   ") + "   ⚠   ";
+            const half = tickerItems.join("   ❄   ") + "   ❄   ";
             document.getElementById('ticker').innerText = half + half;
+        }
+
+        function buildEdition() {
+            const el = document.getElementById('edition');
+            el.innerHTML = [...el.innerText].map((ch, i) =>
+                ch === ' ' ? ' ' : `<span style="animation-delay:${(i * 0.08).toFixed(2)}s">${ch}</span>`).join('');
         }
 
         function setMeter(intensity) {
             document.getElementById('meter-fill').style.width = (intensity * 100) + '%';
             const level = meterLevels[Math.min(Math.floor(intensity * meterLevels.length), meterLevels.length - 1)];
-            document.getElementById('meter-label').innerText = "Threat Level: " + level;
+            document.getElementById('meter-label').innerText = "Cheer-O-Meter: " + level;
         }
 
-        function setDoom(n) {
-            doomSecs = n;
-            document.getElementById('doom-secs').innerText = n;
+        function setRoast(n) {
+            roastMins = n;
+            document.getElementById('roast-mins').innerText = n;
         }
 
-        // Swap one of the stage invaders for a different one
+        // Swap one of the stage citizens for a different one
         function shuffleStage(id) {
             const img = document.getElementById(id);
             const current = img.getAttribute('src');
             let next;
-            do { next = artSrc(pick(INVADERS)); } while (next === current);
+            do { next = artSrc(pick(CITIZENS)); } while (next === current);
             img.src = next;
-            img.classList.remove('beam-in'); void img.offsetWidth; img.classList.add('beam-in');
+            img.classList.remove('pop-in'); void img.offsetWidth; img.classList.add('pop-in');
         }
 
         function buildRollCall() {
-            document.getElementById('herd-grid').innerHTML = INVADERS.map(b =>
-                `<div class="herd-card"><img src="${artSrc(b)}" alt="${b.name}"><div class="nm">${b.name}</div><div class="tag">${b.tag}</div></div>`
+            document.getElementById('herd-grid').innerHTML = CITIZENS.map(c =>
+                `<div class="herd-card"><img src="${artSrc(c)}" alt="${c.name}"><div class="nm">${c.name}</div><div class="tag">${c.tag}</div></div>`
             ).join('');
+        }
+
+        // Click the Mayor's portrait for words of mayoral wisdom
+        let speechTimer;
+        function mayorSpeaks() {
+            playToot();
+            const p = document.getElementById('portrait');
+            p.classList.remove('boing'); void p.offsetWidth; p.classList.add('boing');
+            const s = document.getElementById('speech');
+            s.innerText = pick(mayorQuotes);
+            s.classList.add('show');
+            clearTimeout(speechTimer);
+            speechTimer = setTimeout(() => s.classList.remove('show'), 2600);
         }
 
         function initWheel() {
             const strip = document.getElementById('strip');
             let html = "";
             if (currentPool.length === 0) {
-                strip.innerHTML = "<div style='height:240px;color:#39ff88;font-size:2rem'>🌍 WORLD SAVED 🌍</div>";
+                strip.innerHTML = "<div style='height:240px;color:#1f9e57;font-size:2.2rem'>🎄 ALL WHO'D OUT 🎄</div>";
                 strip.style.transition = 'none';
                 strip.style.transform = 'translateY(0px)';
                 document.getElementById('spin-btn').disabled = true;
-                document.getElementById('status-text').innerText = "Everyone has presented. The aliens are satisfied. Meeting adjourned!";
+                document.getElementById('status-text').innerText = "Everyone has presented. Roast Beast is served. Meeting adjourned!";
                 return;
             }
             for (let i = 0; i < 60; i++) {
@@ -1007,7 +1116,7 @@
             strip.style.transition = 'none';
             strip.style.transform = `translateY(${CENTER_OFFSET}px)`;
             document.getElementById('spin-btn').disabled = false;
-            document.getElementById('status-text').innerText = "Who presents before the world ends?";
+            document.getElementById('status-text').innerText = "Which Who will present next?";
         }
 
         function spin() {
@@ -1017,14 +1126,14 @@
             document.body.classList.add('spinning');
 
             wake();
-            playSiren(5);
+            playMusicBox(5);
 
             const status = document.getElementById('status-text');
             status.innerText = spinLines[0];
-            launchFleet(14);
-            debrisRain(30);
-            meteorShower(40, 4800);
+            launchParade(16);
+            giftRain(30);
             shuffleStage('stage-left'); shuffleStage('stage-right');
+            sleighFlyover();
 
             const strip = document.getElementById('strip');
             const winnerIndex = Math.floor(Math.random() * currentPool.length);
@@ -1032,16 +1141,16 @@
             const targetIndex = (50 * currentPool.length) + winnerIndex;
             const offset = -(targetIndex * ITEM_HEIGHT) + CENTER_OFFSET;
 
-            const startDoom = doomSecs;
+            const startRoast = roastMins;
             let count = 0; const totalTicks = 60;
             let tickInterval = setInterval(() => {
                 count++;
                 const intensity = count / totalTicks;
                 playTick(intensity);
                 setMeter(intensity);
-                setDoom(Math.max(0, Math.round(startDoom * (1 - intensity))));
+                setRoast(Math.max(0, Math.round(startRoast * (1 - intensity))));
                 if (count % 12 === 0) status.innerText = spinLines[Math.min(count / 12, spinLines.length - 1)];
-                if (count === 50) document.body.classList.add('red-alert');
+                if (count === 50) document.body.classList.add('jolly-alert');
                 if (count >= totalTicks) clearInterval(tickInterval);
             }, 80);
 
@@ -1049,7 +1158,7 @@
             strip.style.transform = `translateY(${offset}px)`;
 
             setTimeout(() => {
-                // A giant meteor flies straight at the camera... KABOOM... then the reveal
+                // A giant present flies straight at the camera... WHO-RAY!... then the reveal
                 const incoming = document.getElementById('incoming');
                 incoming.classList.remove('go'); void incoming.offsetWidth; incoming.classList.add('go');
                 setTimeout(() => {
@@ -1063,29 +1172,30 @@
         }
 
         function handleWin(winner, index) {
-            playBoom();
+            playHooray();
             const modal = document.getElementById('winner-modal');
             const isLexi = winner.name === "Lexi";
             modal.classList.toggle('lexi', isLexi);
             document.getElementById('modal-kicker').innerText = isLexi
-                ? "🛸 THE BISONTAUR HAS RETURNED FROM SPACE 🛸"
-                : "👽 YOU HAVE BEEN CHOSEN 👽";
+                ? "🦬 A LEGENDARY VISITOR HAS COME TO WHOVILLE 🦬"
+                : "📯 BY ORDER OF THE MAYOR 📯";
+            document.getElementById('mayor-says').innerText = isLexi ? "SHE'S BACK!" : pick(mayorBubbles);
             if (isLexi) setTimeout(playFanfare, 1400);
-            document.querySelector('.modal-art').innerHTML = `<img src="${artSrc(pick(INVADERS))}" alt="">`;
+            document.querySelector('.modal-art').innerHTML = `<img src="${artSrc(pick(CITIZENS))}" alt="">`;
             const nameEl = document.getElementById('winner-name');
             nameEl.innerText = winner.name;
             nameEl.style.color = winner.color;
-            nameEl.style.textShadow = `0 0 50px ${winner.color}, 6px 6px 0 #000`;
+            nameEl.style.textShadow = `6px 6px 0 #2b0f1e, 0 0 40px #fff`;
             nameEl.style.animation = 'none'; void nameEl.offsetWidth; nameEl.style.animation = '';
             document.getElementById('winner-tag').innerText = isLexi
-                ? "Abducted with last month's herd. Returned with superpowers. Still has to present."
+                ? `${MAYOR} has declared today Lexi Day. Roast Beast for everyone. Lexi still has to present.`
                 : pick(winnerTags);
             modal.classList.remove('kaboom'); void modal.offsetWidth; modal.classList.add('kaboom');
             modal.style.display = 'flex';
             fireConfetti(winner.color);
-            if (isLexi) setTimeout(() => fireConfetti('#ffd34d'), 900);
-            launchFleet(isLexi ? 40 : 20);
-            debrisRain(isLexi ? 60 : 25);
+            if (isLexi) setTimeout(() => fireConfetti('#f2c94c'), 900);
+            launchParade(isLexi ? 40 : 20);
+            giftRain(isLexi ? 60 : 25);
             currentPool.splice(index, 1);
             addToHistory(winner);
         }
@@ -1093,10 +1203,10 @@
         function closeModal() {
             document.getElementById('winner-modal').style.display = 'none';
             document.body.classList.remove('spinning');
-            document.body.classList.remove('red-alert');
+            document.body.classList.remove('jolly-alert');
             isSpinning = false;
             setMeter(0);
-            setDoom(60 + Math.floor(Math.random() * 40));
+            setRoast(60 + Math.floor(Math.random() * 40));
             initWheel();
             showFact();
         }
@@ -1106,44 +1216,45 @@
             if (list.querySelector('.history-empty')) list.innerHTML = "";
             const div = document.createElement('div');
             div.className = 'history-item';
-            div.innerHTML = `<span style="color:${person.color};"><img src="${artSrc(pick(INVADERS))}" alt="">${person.name}</span><span>🛸</span>`;
+            div.innerHTML = `<span style="color:${person.color};"><img src="${artSrc(pick(CITIZENS))}" alt="">${person.name}</span><span>✅</span>`;
             list.appendChild(div);
         }
 
         function resetAll() {
-            if (confirm("Reboot civilization and start a new meeting?")) {
+            if (confirm("Re-Who the whole meeting and start over?")) {
                 currentPool = [...fullTeam];
-                document.getElementById('history').innerHTML = "<div class='history-empty'>Scanning for survivors</div>";
+                document.getElementById('history').innerHTML = "<div class='history-empty'>Nobody's been picked yet. Everyone is still nice. For now.</div>";
                 initWheel();
                 isSpinning = false;
                 setMeter(0);
-                setDoom(89);
+                setRoast(89);
                 document.body.classList.remove('spinning');
-                document.body.classList.remove('red-alert');
+                document.body.classList.remove('jolly-alert');
                 document.getElementById('winner-modal').style.display = 'none';
             }
         }
 
         function showFact() {
-            document.getElementById('fact').innerText = "☢️ " + pick(doomFacts);
+            document.getElementById('fact').innerText = "🎄 " + pick(whoFacts);
         }
 
-        // Confetti: a mix of colored debris, aliens, UFOs, meteors, and fire
+        // Confetti: snowflakes, presents, candy, and the citizens of Whoville themselves
         function fireConfetti(hexColor) {
             const canvas = document.getElementById('confetti');
             const ctx = canvas.getContext('2d');
             canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-            const emojis = ['👽', '👽', '🛸', '🛸', '☄️', '🔥', '💥', '🌋'];
+            const emojis = ['❄️', '❄️', '🎁', '🍬', '🎄', '🔔', '⭐', '🍪'];
+            const colors = [hexColor, hexColor, '#e8344e', '#1f9e57', '#f2c94c', '#ffffff'];
             const particles = [];
-            for (let i = 0; i < 220; i++) {
+            for (let i = 0; i < 230; i++) {
                 const kind = Math.random();
                 const isEmoji = kind < 0.2;
                 const art = kind >= 0.2 && kind < 0.4 ? pick(ART_IMAGES) : null;
                 particles.push({
                     art,
                     x: canvas.width / 2, y: canvas.height / 2,
-                    size: art ? Math.random() * 30 + 36 : isEmoji ? Math.random() * 20 + 22 : Math.random() * 10 + 5,
-                    color: Math.random() < 0.7 ? hexColor : '#39ff88',
+                    size: art ? Math.random() * 30 + 38 : isEmoji ? Math.random() * 20 + 22 : Math.random() * 10 + 5,
+                    color: pick(colors),
                     emoji: isEmoji ? pick(emojis) : null,
                     speedX: (Math.random() - 0.5) * 40, speedY: (Math.random() - 0.5) * 40,
                     gravity: 0.4, angle: Math.random() * 6.2, spin: (Math.random() - 0.5) * 0.3
@@ -1184,13 +1295,15 @@
         }
 
         window.onload = () => {
-            buildSkyline(); buildTicker(); buildRollCall(); initWheel(); showFact(); launchFleet(5);
+            buildLights(); buildSnow(); buildSkyline(); buildTicker(); buildEdition(); buildRollCall(); initWheel(); showFact();
             setInterval(() => shuffleStage(Math.random() < 0.5 ? 'stage-left' : 'stage-right'), 6000);
-            setInterval(() => { if (!isSpinning) meteorStreak(); }, 1800);
-            setInterval(() => { if (!isSpinning) abductBison(); }, 22000);
-            setTimeout(abductBison, 3000);
-            // Preload the bisontaur so her return is instant
+            setInterval(() => { if (!isSpinning) sleighFlyover(); }, 20000);
+            setInterval(() => { if (!isSpinning) grumpSneak(); }, 27000);
+            setTimeout(grumpSneak, 2500);
+            setTimeout(sleighFlyover, 8000);
+            // Preload the bisontaur and the Mayor so the reveals are instant
             new Image().src = 'centaur.png';
+            new Image().src = 'img/mayor.jpg';
         };
     </script>
 </body>
